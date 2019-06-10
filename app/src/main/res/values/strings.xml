@@ -1,3 +1,16 @@
 <resources>
     <string name="app_name">Honjaku</string>
+    <string name="to_translate">Enter a sentence to translate</string>
+    <string name="translate">translate</string>
+    <string name="from">From:</string>
+    <string name="to">To:</string>
+    <string name="swap_languages">Swap languages</string>
+    <string name="swap">swap</string>
+    <string name="powered_by_glosbe">Powered by Glosbe</string>
+    <string-array name="languagesArray">
+        <item>English</item>
+        <item>Croatian</item>
+        <item>Serbian</item>
+        <item>Spanish</item>
+    </string-array>
 </resources>
