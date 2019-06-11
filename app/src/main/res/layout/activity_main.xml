@@ -86,7 +86,7 @@
             android:id="@+id/inputText"
             android:inputType="textCapSentences"
             android:imeOptions="actionSearch"
-            android:hint="@string/to_translate"/>
+            android:hint="@string/enter_text_to_translate"/>
 
     <Button
             android:layout_width="wrap_content"

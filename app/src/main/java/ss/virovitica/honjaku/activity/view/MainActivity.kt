@@ -2,11 +2,30 @@ package ss.virovitica.honjaku.activity.view
 
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
+import android.util.Log
+import android.view.View
+import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import kotlinx.android.synthetic.main.activity_main.*
+import org.jetbrains.anko.toast
 import ss.virovitica.honjaku.R
+import android.view.inputmethod.EditorInfo
+import android.widget.TextView
+import android.view.KeyEvent
+
 
 class MainActivity : AppCompatActivity(), IMainActivity {
+    //members
+    private var inputLangSpinnerIndex = 0
+    private var outputLangSpinnerIndex = 1
+    private var inputTextString = ""
+
+    //functions
+
+    //***AppCompatActivity***//
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -14,10 +33,76 @@ class MainActivity : AppCompatActivity(), IMainActivity {
         val inputSpinnerAdapter = ArrayAdapter.createFromResource(this, R.array.languagesArray, android.R.layout.simple_spinner_item)
         inputSpinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         inputLanguageSpinner.adapter = inputSpinnerAdapter
-        val outputSpinnerAdapter = ArrayAdapter.createFromResource(this, R.array.languagesArray, android.R.layout.simple_spinner_item)
+        inputLanguageSpinner.setSelection(inputLangSpinnerIndex)
+        inputLanguageSpinner.onItemSelectedListener = object: AdapterView.OnItemSelectedListener{
+            override fun onNothingSelected(parent: AdapterView<*>?) {
+                Log.i("inputLanguageSpinner", "Nothing selected")
+            }
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                inputLangSpinnerIndex = position
+                translateButton.isEnabled = verifyInput()
+            }
+        }
+        val outputSpinnerAdapter = ArrayAdapter.createFromResource(this, ss.virovitica.honjaku.R.array.languagesArray, android.R.layout.simple_spinner_item)
         outputSpinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         outputLanguageSpinner.adapter = outputSpinnerAdapter
+        outputLanguageSpinner.setSelection(outputLangSpinnerIndex)
+        outputLanguageSpinner.onItemSelectedListener = object: AdapterView.OnItemSelectedListener{
+            override fun onNothingSelected(parent: AdapterView<*>?) {
+                Log.i("outputLanguageSpinner", "Nothing selected")
+            }
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                outputLangSpinnerIndex = position
+                translateButton.isEnabled = verifyInput()
+            }
+        }
+        //set up the button for swap languages
+        swapLanguagesButton.setOnClickListener { swapLanguages() }
+        //set up listener for input EditText
+        inputText.addTextChangedListener(object: TextWatcher{
+            override fun afterTextChanged(s: Editable?) {
+                inputTextString = s.toString()
+                translateButton.isEnabled = verifyInput()
+            }
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+        })
         //set up listener for the imeOptions thing on the input EditText
-        //TODO
+        inputText.setOnEditorActionListener(object: TextView.OnEditorActionListener {
+            override fun onEditorAction(v: TextView, actionId: Int, event: KeyEvent?): Boolean {
+                if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                    attemptSend()
+                    return true //event handled
+                }
+                return false //event not handled here
+            }
+        })
+        //set up the button for translate
+        translateButton.setOnClickListener { attemptSend() }
+    }
+
+    //***IMainActivity***//
+
+    override fun swapLanguages() {
+        val temp = inputLangSpinnerIndex
+        inputLangSpinnerIndex = outputLangSpinnerIndex
+        outputLangSpinnerIndex = temp
+        inputLanguageSpinner.setSelection(inputLangSpinnerIndex)
+        outputLanguageSpinner.setSelection(outputLangSpinnerIndex)
+    }
+
+    override fun attemptSend() {
+        if(verifyInput()) sendInput()
+        else toast(getString(R.string.enter_text_to_translate))
+    }
+
+    //***private***//
+
+    private fun verifyInput(): Boolean {
+        return (inputTextString != "")
+    }
+
+    private fun sendInput() {
+        toast("TRANSLATE: $inputTextString")
     }
 }
