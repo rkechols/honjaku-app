@@ -54,7 +54,7 @@ class MainActivity : AppCompatActivity(), IMainView {
                 translateButton.isEnabled = verifyInput()
             }
         }
-        val outputSpinnerAdapter = ArrayAdapter.createFromResource(this, ss.virovitica.honjaku.R.array.languagesArray, android.R.layout.simple_spinner_item)
+        val outputSpinnerAdapter = ArrayAdapter.createFromResource(this, R.array.languagesArray, android.R.layout.simple_spinner_item)
         outputSpinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         outputLanguageSpinner.adapter = outputSpinnerAdapter
         outputLanguageSpinner.setSelection(outputLangSpinnerIndex)

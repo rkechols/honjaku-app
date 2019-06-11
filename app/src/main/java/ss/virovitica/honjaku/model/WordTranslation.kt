@@ -2,6 +2,7 @@ package ss.virovitica.honjaku.model
 
 import io.realm.RealmObject
 
-class WordTranslation: RealmObject() {
+open class WordTranslation: RealmObject() {
     //TODO
+    private lateinit var word: String
 }

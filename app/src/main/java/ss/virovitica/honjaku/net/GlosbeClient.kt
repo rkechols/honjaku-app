@@ -8,7 +8,9 @@ import ss.virovitica.honjaku.di.NetModule.Companion.GLOSBE_RETROFIT
 import ss.virovitica.honjaku.model.GlosbeResponse
 import javax.inject.Inject
 import javax.inject.Named
+import javax.inject.Singleton
 
+@Singleton
 class GlosbeClient @Inject constructor(@Named(GLOSBE_RETROFIT) private val retrofit: Retrofit) {
     companion object {
         const val TIMEOUT_SECONDS: Long = 10

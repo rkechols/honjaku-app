@@ -14,7 +14,7 @@ import ss.virovitica.honjaku.utility.Listener
 import javax.inject.Inject
 import javax.inject.Named
 
-class TranslationInteractor @Inject constructor(@Named(GLOSBE_RETROFIT) private val client: GlosbeClient): ITranslationInteractor {
+class TranslationInteractor @Inject constructor(private val client: GlosbeClient): ITranslationInteractor {
     //members
     private var disposable: CompositeDisposable? = null
 
