@@ -13,6 +13,8 @@ class AppModule(private val app: HonjakuApp) {
     internal fun provideNewsApp(): HonjakuApp = app
     @Provides @Singleton
     internal fun provideMainModule(): MainModule = MainModule()
+    @Provides @Singleton
+    internal fun provideSentenceModule(): SentenceModule = SentenceModule()
     //TODO: add other activity modules
     @Provides @Singleton
     fun provideInteractor(interactor: TranslationInteractor): ITranslationInteractor = interactor

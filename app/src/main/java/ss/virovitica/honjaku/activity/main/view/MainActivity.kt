@@ -16,7 +16,6 @@ import ss.virovitica.honjaku.R
 import android.view.inputmethod.EditorInfo
 import android.widget.TextView
 import android.view.KeyEvent
-import android.view.Menu
 import dagger.android.AndroidInjection
 import org.jetbrains.anko.find
 import ss.virovitica.honjaku.activity.main.presenter.IMainPresenter
@@ -122,7 +121,7 @@ class MainActivity : AppCompatActivity(), IMainView, ToolbarManager {
     }
 
     private fun sendInput() {
-        toast("TRANSLATE: $inputTextString")
+        toast("TRANSLATE: $inputTextString") //TODO: remove this toast
         presenter.fetchTranslation(inputTextString, inputLangSpinnerIndex, outputLangSpinnerIndex)
     }
 }

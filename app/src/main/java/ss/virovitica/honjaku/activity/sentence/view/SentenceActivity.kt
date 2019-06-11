@@ -1,0 +1,47 @@
+package ss.virovitica.honjaku.activity.sentence.view
+
+import android.content.Context
+import android.os.Bundle
+import android.support.v7.app.AppCompatActivity
+import android.support.v7.widget.LinearLayoutManager
+import android.support.v7.widget.Toolbar
+import dagger.android.AndroidInjection
+import kotlinx.android.synthetic.main.activity_sentence.*
+import org.jetbrains.anko.find
+import ss.virovitica.honjaku.R
+import ss.virovitica.honjaku.activity.sentence.presenter.ISentencePresenter
+import ss.virovitica.honjaku.adapter.SentenceRecyclerAdapter
+import ss.virovitica.honjaku.utility.ToolbarManager
+import javax.inject.Inject
+
+class SentenceActivity: AppCompatActivity(), ISentenceView, ToolbarManager {
+    companion object {
+        const val SENTENCE_ID_KEY = "ss.virovitica.honjaku.activity.sentence.view.SentenceActivity.SENTENCE_ID_KEY"
+    }
+    //members
+    override val ctx: Context
+        get() = this
+    override val toolbar: Toolbar by lazy { find<Toolbar>(R.id.toolbar) }
+    private lateinit var presenter: ISentencePresenter
+    private lateinit var adapter: SentenceRecyclerAdapter
+
+    //functions
+
+    @Inject
+    fun inject(presenter: ISentencePresenter, adapter: SentenceRecyclerAdapter) {
+        this.presenter = presenter
+        this.adapter = adapter
+    }
+
+    //***AppCompatActivity***//
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        AndroidInjection.inject(this)
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_sentence)
+        //set up the RecyclerView
+        sentenceRecycler.layoutManager = LinearLayoutManager(this)
+        sentenceRecycler.adapter = adapter
+        //TODO: pull the SentenceTranslation id from the Intent
+    }
+}

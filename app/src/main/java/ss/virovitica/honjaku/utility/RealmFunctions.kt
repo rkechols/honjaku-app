@@ -1,2 +1,33 @@
 package ss.virovitica.honjaku.utility
 
+import io.realm.Realm
+import ss.virovitica.honjaku.model.SentenceTranslation
+import ss.virovitica.honjaku.model.WordTranslation
+
+fun saveToRealm(sentenceTranslation: SentenceTranslation) {
+    val realm = Realm.getDefaultInstance()
+    realm.executeTransaction {
+        if(sentenceTranslation.isCurrent) {
+            realm.where(SentenceTranslation::class.java).equalTo("isCurrent", true)
+                .findAll().deleteAllFromRealm()
+        }
+        it.copyToRealm(sentenceTranslation)
+    }
+    realm.close()
+}
+
+fun getSentencesFromRealm(): List<SentenceTranslation> {
+    val realm = Realm.getDefaultInstance()
+    val result = realm.where(SentenceTranslation::class.java).equalTo("isCurrent", false).findAll()
+    val toReturn = realm.copyFromRealm(result)
+    realm.close()
+    return toReturn
+}
+
+fun getWordsFromRealm(): List<WordTranslation> {
+    val realm = Realm.getDefaultInstance()
+    val result = realm.where(WordTranslation::class.java).findAll()
+    val toReturn = realm.copyFromRealm(result)
+    realm.close()
+    return toReturn
+}
