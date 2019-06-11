@@ -1,5 +1,6 @@
-package ss.virovitica.honjaku.activity.view
+package ss.virovitica.honjaku.activity.main.view
 
+import android.content.Context
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
 import android.text.Editable
@@ -14,19 +15,29 @@ import ss.virovitica.honjaku.R
 import android.view.inputmethod.EditorInfo
 import android.widget.TextView
 import android.view.KeyEvent
+import dagger.android.AndroidInjection
+import ss.virovitica.honjaku.activity.main.presenter.IMainPresenter
+import javax.inject.Inject
 
-
-class MainActivity : AppCompatActivity(), IMainActivity {
+class MainActivity : AppCompatActivity(), IMainView {
     //members
+    override val ctx: Context
+        get() = this
+    private lateinit var presenter: IMainPresenter
     private var inputLangSpinnerIndex = 0
     private var outputLangSpinnerIndex = 1
     private var inputTextString = ""
 
     //functions
 
+    @Inject fun inject(presenter: IMainPresenter) {
+        this.presenter = presenter
+    }
+
     //***AppCompatActivity***//
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        AndroidInjection.inject(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         //set up both spinners
@@ -81,7 +92,7 @@ class MainActivity : AppCompatActivity(), IMainActivity {
         translateButton.setOnClickListener { attemptSend() }
     }
 
-    //***IMainActivity***//
+    //***IMainView***//
 
     override fun swapLanguages() {
         val temp = inputLangSpinnerIndex
@@ -104,5 +115,6 @@ class MainActivity : AppCompatActivity(), IMainActivity {
 
     private fun sendInput() {
         toast("TRANSLATE: $inputTextString")
+        presenter.fetchTranslation(inputTextString, inputLangSpinnerIndex, outputLangSpinnerIndex)
     }
 }
