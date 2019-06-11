@@ -3,6 +3,7 @@ package ss.virovitica.honjaku.activity.main.view
 import android.content.Context
 import android.support.v7.app.AppCompatActivity
 import android.os.Bundle
+import android.support.v7.widget.Toolbar
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
@@ -15,14 +16,18 @@ import ss.virovitica.honjaku.R
 import android.view.inputmethod.EditorInfo
 import android.widget.TextView
 import android.view.KeyEvent
+import android.view.Menu
 import dagger.android.AndroidInjection
+import org.jetbrains.anko.find
 import ss.virovitica.honjaku.activity.main.presenter.IMainPresenter
+import ss.virovitica.honjaku.utility.ToolbarManager
 import javax.inject.Inject
 
-class MainActivity : AppCompatActivity(), IMainView {
+class MainActivity : AppCompatActivity(), IMainView, ToolbarManager {
     //members
     override val ctx: Context
         get() = this
+    override val toolbar: Toolbar by lazy { find<Toolbar>(R.id.toolbar) }
     private lateinit var presenter: IMainPresenter
     private var inputLangSpinnerIndex = 0
     private var outputLangSpinnerIndex = 1
@@ -40,6 +45,9 @@ class MainActivity : AppCompatActivity(), IMainView {
         AndroidInjection.inject(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        //set up the toolbar
+        initViewSavedToolbar()
+        toolbarTitle = getString(R.string.app_name)
         //set up both spinners
         val inputSpinnerAdapter = ArrayAdapter.createFromResource(this, R.array.languagesArray, android.R.layout.simple_spinner_item)
         inputSpinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)

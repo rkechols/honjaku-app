@@ -21,10 +21,10 @@ class MainPresenter @Inject constructor(private val view: IMainView, private val
     //***Listener***//
 
     override fun onSuccess(result: SentenceTranslation) {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+        //TODO
     }
 
     override fun onError() {
-        TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
+        //TODO
     }
 }
