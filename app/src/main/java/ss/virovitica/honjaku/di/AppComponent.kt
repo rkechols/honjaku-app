@@ -6,7 +6,7 @@ import ss.virovitica.honjaku.HonjakuApp
 import javax.inject.Singleton
 
 @Singleton
-@Component(modules = [AppModule::class, NetModule::class, AndroidInjectionModule::class, ActivityModule::class/*, FragmentModule::class*/])
+@Component(modules = [AppModule::class, NetModule::class, AndroidInjectionModule::class, ActivityModule::class, FragmentModule::class])
 interface AppComponent {
     fun inject(app: HonjakuApp)
 }

@@ -48,7 +48,7 @@ class SentenceActivity: AppCompatActivity(), ISentenceView, ToolbarManager {
         sentenceRecycler.layoutManager = LinearLayoutManager(this)
         sentenceRecycler.adapter = adapter
         //pull the SentenceTranslation id from the Intent
-        val sentenceID = intent.extras?.getString(SENTENCE_ID_KEY)
+        val sentenceID = intent.getStringExtra(SENTENCE_ID_KEY)
         //send a request to database to pull the appropriate sentence
         if(sentenceID != null) presenter.fetchSentence(sentenceID)
     }
@@ -56,6 +56,6 @@ class SentenceActivity: AppCompatActivity(), ISentenceView, ToolbarManager {
     //***ISentenceView***//
 
     override fun setSentence(sentence: SentenceTranslation) {
-        adapter.wordTranslationList = sentence.toWordArray()
+        adapter.sentence = sentence
     }
 }

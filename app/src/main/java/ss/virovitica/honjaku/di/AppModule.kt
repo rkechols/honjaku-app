@@ -16,7 +16,9 @@ class AppModule(private val app: HonjakuApp) {
     internal fun provideMainModule(): MainModule = MainModule()
     @Provides @Singleton
     internal fun provideSentenceModule(): SentenceModule = SentenceModule()
-    //TODO: add other activity modules
+    @Provides @Singleton
+    internal fun provideWordModule(): WordModule = WordModule()
+    //TODO: add other activity/fragment modules
     //@Provides @Singleton
     //fun provideInteractor(interactor: GlosbeInteractor): ITranslationInteractor = interactor
     @Provides @Singleton

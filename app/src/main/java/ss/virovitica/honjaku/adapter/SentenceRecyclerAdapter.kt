@@ -13,12 +13,14 @@ import ss.virovitica.honjaku.activity.word.view.WordActivity
 import ss.virovitica.honjaku.activity.word.view.WordActivity.Companion.SENTENCE_ID_KEY
 import ss.virovitica.honjaku.activity.word.view.WordActivity.Companion.WORD_INDEX_KEY
 import ss.virovitica.honjaku.di.PerActivity
+import ss.virovitica.honjaku.model.SentenceTranslation
 import ss.virovitica.honjaku.model.WordTranslation
 import javax.inject.Inject
 
 @PerActivity
 class SentenceRecyclerAdapter @Inject constructor(): RecyclerView.Adapter<SentenceRecyclerAdapter.WordHolder>() {
-    var wordTranslationList = arrayOf<WordTranslation>()
+    //members
+    var sentence: SentenceTranslation = SentenceTranslation()
         set(value) {
             field = value
             this.notifyDataSetChanged()
@@ -26,17 +28,19 @@ class SentenceRecyclerAdapter @Inject constructor(): RecyclerView.Adapter<Senten
 
     override fun onCreateViewHolder(parent: ViewGroup, index: Int): WordHolder =
         WordHolder(LayoutInflater.from(parent.context).inflate(R.layout.view_word_summary, parent, false))
-    override fun getItemCount(): Int = wordTranslationList.size
-    override fun onBindViewHolder(holder: WordHolder, index: Int) = holder.bind(index, wordTranslationList[index])
+    override fun getItemCount(): Int = sentence.size
+    override fun onBindViewHolder(holder: WordHolder, index: Int) = holder.bind(sentence.id, index, sentence[index] ?: WordTranslation())
 
     class WordHolder(parent: View) : RecyclerView.ViewHolder(parent), View.OnClickListener {
         init { parent.setOnClickListener(this) }
 
         private lateinit var context: Context
+        private var sentenceID = ""
         private var index: Int = -1
         private var id = ""
 
-        internal fun bind(indexIn: Int, wordTranslation: WordTranslation) {
+        internal fun bind(sentenceIdIn: String, indexIn: Int, wordTranslation: WordTranslation) {
+            sentenceID = sentenceIdIn
             context = itemView.context
             index = indexIn
             id = wordTranslation.id ?: "NULL"
@@ -45,7 +49,7 @@ class SentenceRecyclerAdapter @Inject constructor(): RecyclerView.Adapter<Senten
 
         override fun onClick(view: View) {
             itemView.context.toast("clicked ${id.substring(0..5)}")
-            itemView.context.startActivity<WordActivity>(SENTENCE_ID_KEY to id, WORD_INDEX_KEY to index)
+            itemView.context.startActivity<WordActivity>(SENTENCE_ID_KEY to sentenceID, WORD_INDEX_KEY to index)
         }
     }
 }

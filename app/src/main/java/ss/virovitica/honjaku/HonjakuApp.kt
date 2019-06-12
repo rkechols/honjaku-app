@@ -13,17 +13,17 @@ import ss.virovitica.honjaku.di.AppModule
 import ss.virovitica.honjaku.di.DaggerAppComponent
 import javax.inject.Inject
 
-class HonjakuApp: Application(), HasActivityInjector/*, HasSupportFragmentInjector*/ {
+class HonjakuApp: Application(), HasActivityInjector, HasSupportFragmentInjector {
     companion object {
         lateinit var appComponent: AppComponent
             private set
     }
 
     @Inject lateinit var dispatchingAndroidActivityInjector: DispatchingAndroidInjector<Activity>
-    //@Inject lateinit var dispatchingAndroidFragmentInjector: DispatchingAndroidInjector<Fragment>
+    @Inject lateinit var dispatchingAndroidFragmentInjector: DispatchingAndroidInjector<Fragment>
 
     override fun activityInjector(): AndroidInjector<Activity> = dispatchingAndroidActivityInjector
-    //override fun supportFragmentInjector(): AndroidInjector<Fragment> = dispatchingAndroidFragmentInjector
+    override fun supportFragmentInjector(): AndroidInjector<Fragment> = dispatchingAndroidFragmentInjector
 
     override fun onCreate() {
         super.onCreate()

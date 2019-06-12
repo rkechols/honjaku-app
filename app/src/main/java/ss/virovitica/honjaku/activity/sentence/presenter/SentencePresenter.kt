@@ -1,7 +1,7 @@
 package ss.virovitica.honjaku.activity.sentence.presenter
 
 import ss.virovitica.honjaku.activity.sentence.view.ISentenceView
-import ss.virovitica.honjaku.database.Database
+import ss.virovitica.honjaku.database.Database.Companion.getSentenceByID
 import javax.inject.Inject
 
 class SentencePresenter @Inject constructor(private val view: ISentenceView): ISentencePresenter {
@@ -10,7 +10,7 @@ class SentencePresenter @Inject constructor(private val view: ISentenceView): IS
     //***ISentencePresenter***//
 
     override fun fetchSentence(id: String) {
-        val sentence = Database.getSentenceByID(id)
+        val sentence = getSentenceByID(id)
         if(sentence != null) view.setSentence(sentence)
     }
 }
