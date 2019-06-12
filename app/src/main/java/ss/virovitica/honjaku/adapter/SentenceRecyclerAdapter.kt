@@ -5,7 +5,13 @@ import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import kotlinx.android.synthetic.main.view_word_summary.view.*
+import org.jetbrains.anko.startActivity
+import org.jetbrains.anko.toast
 import ss.virovitica.honjaku.R
+import ss.virovitica.honjaku.activity.sentence.view.SentenceActivity.Companion.SENTENCE_ID_KEY
+import ss.virovitica.honjaku.activity.word.view.WordActivity
+import ss.virovitica.honjaku.activity.word.view.WordActivity.Companion.WORD_INDEX_KEY
 import ss.virovitica.honjaku.di.PerActivity
 import ss.virovitica.honjaku.model.WordTranslation
 import javax.inject.Inject
@@ -28,15 +34,18 @@ class SentenceRecyclerAdapter @Inject constructor(): RecyclerView.Adapter<Senten
 
         private lateinit var context: Context
         private var index: Int = -1
+        private var id = ""
 
-        internal fun bind(index: Int, wordTranslation: WordTranslation) {
-            this.index = index
+        internal fun bind(indexIn: Int, wordTranslation: WordTranslation) {
             context = itemView.context
-            //TODO: fill views in the info from "wordTranslation"
+            index = indexIn
+            id = wordTranslation.id ?: "NULL"
+            itemView.summaryText.text = wordTranslation.originalWord //TODO
         }
 
         override fun onClick(view: View) {
-            //TODO
+            itemView.context.toast("clicked ${id.substring(0..5)}")
+            itemView.context.startActivity<WordActivity>(SENTENCE_ID_KEY to id, WORD_INDEX_KEY to index)
         }
     }
 }

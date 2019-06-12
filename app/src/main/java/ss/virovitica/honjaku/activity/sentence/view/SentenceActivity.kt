@@ -11,6 +11,7 @@ import org.jetbrains.anko.find
 import ss.virovitica.honjaku.R
 import ss.virovitica.honjaku.activity.sentence.presenter.ISentencePresenter
 import ss.virovitica.honjaku.adapter.SentenceRecyclerAdapter
+import ss.virovitica.honjaku.model.SentenceTranslation
 import ss.virovitica.honjaku.utility.ToolbarManager
 import javax.inject.Inject
 
@@ -39,9 +40,22 @@ class SentenceActivity: AppCompatActivity(), ISentenceView, ToolbarManager {
         AndroidInjection.inject(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_sentence)
+        //set up the toolbar
+        initSaveToolbar()
+        enableHomeAsUp { onBackPressed() }
+        toolbarTitle = getString(R.string.app_name)
         //set up the RecyclerView
         sentenceRecycler.layoutManager = LinearLayoutManager(this)
         sentenceRecycler.adapter = adapter
-        //TODO: pull the SentenceTranslation id from the Intent
+        //pull the SentenceTranslation id from the Intent
+        val sentenceID = intent.extras?.getString(SENTENCE_ID_KEY)
+        //send a request to database to pull the appropriate sentence
+        if(sentenceID != null) presenter.fetchSentence(sentenceID)
+    }
+
+    //***ISentenceView***//
+
+    override fun setSentence(sentence: SentenceTranslation) {
+        adapter.wordTranslationList = sentence.toWordArray()
     }
 }

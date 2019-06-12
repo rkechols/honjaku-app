@@ -1,0 +1,67 @@
+package ss.virovitica.honjaku.activity.word.view
+
+import android.content.Context
+import android.os.Bundle
+import android.support.v7.app.AppCompatActivity
+import android.support.v7.widget.Toolbar
+import dagger.android.AndroidInjection
+import kotlinx.android.synthetic.main.activity_word.*
+import org.jetbrains.anko.find
+import ss.virovitica.honjaku.R
+import ss.virovitica.honjaku.activity.word.presenter.IWordPresenter
+import ss.virovitica.honjaku.adapter.WordPagerAdapter
+import ss.virovitica.honjaku.model.WordTranslation
+import ss.virovitica.honjaku.utility.ToolbarManager
+import javax.inject.Inject
+
+class WordActivity: AppCompatActivity(), IWordView, ToolbarManager {
+    companion object {
+        const val WORD_INDEX_KEY = "ss.virovitica.honjaku.activity.word.view.WordActivity.WORD_INDEX_KEY"
+        const val SENTENCE_ID_KEY = "ss.virovitica.honjaku.activity.word.view.WordActivity.SENTENCE_ID_KEY"
+    }
+    //members
+    override val ctx: Context
+        get() = this
+    override val toolbar: Toolbar by lazy { find<Toolbar>(R.id.toolbar) }
+    private lateinit var presenter: IWordPresenter
+    private lateinit var adapter: WordPagerAdapter
+    private var startPageIndex = -1
+    private var isNew: Boolean = false
+
+    //functions
+
+    @Inject
+    fun inject(presenter: IWordPresenter) {
+        this.presenter = presenter
+    }
+
+    //***AppCompatActivity***//
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        AndroidInjection.inject(this)
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_word)
+        //set up the toolbar
+        initSaveToolbar()
+        enableHomeAsUp { onBackPressed() }
+        toolbarTitle = getString(R.string.app_name)
+        //set up the pager adapter
+        adapter = WordPagerAdapter(supportFragmentManager)
+        wordPager.adapter = adapter
+        //read the info from the intent of what sentence and what word we want to show first
+        val sentenceID = intent.extras?.getString(SENTENCE_ID_KEY)
+        startPageIndex = intent.extras?.getInt(WORD_INDEX_KEY) ?: -1
+        isNew = true
+        if(sentenceID != null) presenter.fetchWords(sentenceID)
+    }
+
+    //***IWordView***//
+
+    override fun setWords(words: Array<WordTranslation>) {
+        adapter.words = words
+        if (isNew) { //if the article was newly created from a click in the MainActivity, select the article clicked
+            wordPager.currentItem = startPageIndex
+            isNew = false
+        }
+    }
+}

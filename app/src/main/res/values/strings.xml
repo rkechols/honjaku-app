@@ -2,6 +2,7 @@
     <string name="app_name">Honjaku</string>
     <string name="enter_text_to_translate">Enter a sentence to translate</string>
     <string name="translate">translate</string>
+    <string name="translation_failed">Could not retrieve translation</string>
     <string name="from">From:</string>
     <string name="to">To:</string>
     <string name="swap_languages">Swap languages</string>

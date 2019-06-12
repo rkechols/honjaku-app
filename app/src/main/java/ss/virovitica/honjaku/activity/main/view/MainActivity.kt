@@ -121,7 +121,6 @@ class MainActivity : AppCompatActivity(), IMainView, ToolbarManager {
     }
 
     private fun sendInput() {
-        toast("TRANSLATE: $inputTextString") //TODO: remove this toast
         presenter.fetchTranslation(inputTextString, inputLangSpinnerIndex, outputLangSpinnerIndex)
     }
 }

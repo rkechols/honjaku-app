@@ -1,13 +1,15 @@
 package ss.virovitica.honjaku.activity.main.presenter
 
 import org.jetbrains.anko.startActivity
+import org.jetbrains.anko.toast
+import ss.virovitica.honjaku.R
 import ss.virovitica.honjaku.activity.main.view.IMainView
 import ss.virovitica.honjaku.activity.sentence.view.SentenceActivity
 import ss.virovitica.honjaku.activity.sentence.view.SentenceActivity.Companion.SENTENCE_ID_KEY
 import ss.virovitica.honjaku.interactor.ITranslationInteractor
 import ss.virovitica.honjaku.model.Languages.Companion.spinnerIndexToLangCode
 import ss.virovitica.honjaku.model.SentenceTranslation
-import ss.virovitica.honjaku.utility.Database.Companion.saveToDatabase
+import ss.virovitica.honjaku.database.Database.Companion.saveToDatabase
 import ss.virovitica.honjaku.utility.Listener
 import javax.inject.Inject
 
@@ -29,6 +31,6 @@ class MainPresenter @Inject constructor(private val view: IMainView, private val
     }
 
     override fun onError() {
-        //TODO
+        view.ctx.toast(view.ctx.getString(R.string.translation_failed))
     }
 }

@@ -4,7 +4,8 @@ import dagger.Module
 import dagger.Provides
 import ss.virovitica.honjaku.HonjakuApp
 import ss.virovitica.honjaku.interactor.ITranslationInteractor
-import ss.virovitica.honjaku.interactor.TranslationInteractor
+import ss.virovitica.honjaku.interactor.GlosbeInteractor
+import ss.virovitica.honjaku.interactor.SpoofInteractor
 import javax.inject.Singleton
 
 @Module
@@ -16,6 +17,8 @@ class AppModule(private val app: HonjakuApp) {
     @Provides @Singleton
     internal fun provideSentenceModule(): SentenceModule = SentenceModule()
     //TODO: add other activity modules
+    //@Provides @Singleton
+    //fun provideInteractor(interactor: GlosbeInteractor): ITranslationInteractor = interactor
     @Provides @Singleton
-    fun provideInteractor(interactor: TranslationInteractor): ITranslationInteractor = interactor
+    fun provideInteractor(): ITranslationInteractor = SpoofInteractor() //TODO: return this to whichever interactor we need
 }

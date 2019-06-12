@@ -4,6 +4,7 @@ import dagger.Module
 import dagger.android.ContributesAndroidInjector
 import ss.virovitica.honjaku.activity.main.view.MainActivity
 import ss.virovitica.honjaku.activity.sentence.view.SentenceActivity
+import ss.virovitica.honjaku.activity.word.view.WordActivity
 
 @Module
 abstract class ActivityModule {
@@ -13,5 +14,8 @@ abstract class ActivityModule {
     @PerActivity
     @ContributesAndroidInjector(modules = [SentenceModule::class])
     internal abstract fun contributeSentenceActivity(): SentenceActivity
+    @PerActivity
+    @ContributesAndroidInjector(modules = [WordModule::class])
+    internal abstract fun contributeWordActivity(): WordActivity
     //TODO: add other activities
 }

@@ -1,0 +1,9 @@
+package ss.virovitica.honjaku.di
+
+import dagger.Module
+
+@Module
+class WordFragmentModule {
+    //no view, presenter, or interactor
+    //all functions are contained in the WordFragment class since it's just a one-time display
+}

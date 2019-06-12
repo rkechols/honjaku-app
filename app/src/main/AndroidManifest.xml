@@ -16,11 +16,12 @@
         <activity android:name="ss.virovitica.honjaku.activity.main.view.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
-
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
         <activity android:name=".activity.sentence.view.SentenceActivity">
+        </activity>
+        <activity android:name=".activity.word.view.WordActivity">
         </activity>
     </application>
 </manifest>

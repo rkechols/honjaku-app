@@ -1,4 +1,4 @@
-package ss.virovitica.honjaku.utility
+package ss.virovitica.honjaku.database
 
 import io.realm.Realm
 import ss.virovitica.honjaku.model.SentenceTranslation
@@ -24,10 +24,26 @@ fun getSentencesFromRealm(): List<SentenceTranslation> {
     return toReturn
 }
 
+fun getSentenceByIDFromRealm(id: String): SentenceTranslation? {
+    val realm = Realm.getDefaultInstance()
+    val result = realm.where(SentenceTranslation::class.java).equalTo("id", id).findFirst()
+    val toReturn = if(result != null) realm.copyFromRealm(result) else null
+    realm.close()
+    return toReturn
+}
+
 fun getWordsFromRealm(): List<WordTranslation> {
     val realm = Realm.getDefaultInstance()
     val result = realm.where(WordTranslation::class.java).findAll()
     val toReturn = realm.copyFromRealm(result)
+    realm.close()
+    return toReturn
+}
+
+fun getWordByIDFromRealm(id: String): WordTranslation? {
+    val realm = Realm.getDefaultInstance()
+    val result = realm.where(WordTranslation::class.java).equalTo("id", id).findFirst()
+    val toReturn = if(result != null) realm.copyFromRealm(result) else null
     realm.close()
     return toReturn
 }
