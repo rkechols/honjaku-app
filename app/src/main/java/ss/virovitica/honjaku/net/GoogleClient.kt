@@ -21,7 +21,7 @@ class GoogleClient @Inject constructor(@Named(GOOGLE_RETROFIT) private val retro
         const val BASE_URL = "https://translation.googleapis.com/"
         private const val PATH = "language/translate/v2"
 
-        private const val API_KEY_VAL = "password123" //TODO: get an API key
+        private const val API_KEY_VAL = "AIzaSyABumQZateAbQcTswqbqozado0tUGRknWE" //TODO: get an API key
     }
 
     override fun getSentenceTranslation(fromLangCode: String, destLangCode: String, phrase: String): Observable<GoogleResponse> {
