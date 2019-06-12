@@ -5,13 +5,17 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.observers.DisposableObserver
 import io.reactivex.schedulers.Schedulers
-import ss.virovitica.honjaku.model.GlosbeResponse
-import ss.virovitica.honjaku.model.GlosbeResponseMapper.Companion.responseToModel
+import ss.virovitica.honjaku.model.Languages
+import ss.virovitica.honjaku.model.Languages.Companion.spinnerIndexToLangCode3
 import ss.virovitica.honjaku.model.SentenceTranslation
+import ss.virovitica.honjaku.model.response.GlosbeResponse
+import ss.virovitica.honjaku.model.response.GlosbeResponseMapper.Companion.responseToModel
 import ss.virovitica.honjaku.net.GlosbeClient
 import ss.virovitica.honjaku.utility.Listener
 import javax.inject.Inject
+import javax.inject.Singleton
 
+@Singleton
 class GlosbeInteractor @Inject constructor(private val client: GlosbeClient): ITranslationInteractor {
     //members
     private var disposable: CompositeDisposable? = null
@@ -20,19 +24,20 @@ class GlosbeInteractor @Inject constructor(private val client: GlosbeClient): IT
 
     //***ITranslationInteractor***//
 
-    override fun fetchTranslation(toTranslate: String, fromLangCode: String, destLangCode: String, listener: Listener<SentenceTranslation>) {
+    override fun fetchTranslation(toTranslate: String, fromLangIndex: Int, destLangIndex: Int, listener: Listener<SentenceTranslation>) {
         disposable = CompositeDisposable()
         disposable?.add(
-            client.getSentenceTranslation(fromLangCode, destLangCode, toTranslate)
+            client.getSentenceTranslation(spinnerIndexToLangCode3(fromLangIndex), spinnerIndexToLangCode3(destLangIndex), toTranslate)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribeWith(object : DisposableObserver<GlosbeResponse>() {
                     override fun onNext(response: GlosbeResponse) {
-                        Log.i("GlosbeInteractor", "translation successful")
+                        Log.i("TranslationInteractor", "translation successful")
                         listener.onSuccess(responseToModel(response))
+                        //listener.onSuccess(SentenceTranslation(response.toString()))
                     }
                     override fun onError(e: Throwable) {
-                        Log.e("GlosbeInteractor", e.toString())
+                        Log.e("TranslationInteractor", e.toString())
                         listener.onError()
                     }
                     override fun onComplete() {}

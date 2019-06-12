@@ -5,13 +5,13 @@ import retrofit2.Retrofit
 import retrofit2.http.GET
 import retrofit2.http.Query
 import ss.virovitica.honjaku.di.NetModule.Companion.GLOSBE_RETROFIT
-import ss.virovitica.honjaku.model.GlosbeResponse
+import ss.virovitica.honjaku.model.response.GlosbeResponse
 import javax.inject.Inject
 import javax.inject.Named
 import javax.inject.Singleton
 
 @Singleton
-class GlosbeClient @Inject constructor(@Named(GLOSBE_RETROFIT) private val retrofit: Retrofit) {
+class GlosbeClient @Inject constructor(@Named(GLOSBE_RETROFIT) private val retrofit: Retrofit): ApiClient<GlosbeResponse> {
     companion object {
         const val TIMEOUT_SECONDS: Long = 10
         const val BASE_URL = "https://glosbe.com/"
@@ -29,7 +29,7 @@ class GlosbeClient @Inject constructor(@Named(GLOSBE_RETROFIT) private val retro
         const val PRETTY_VAL = "true"
     }
 
-    fun getSentenceTranslation(fromLangCode: String, destLangCode: String, phrase: String): Observable<GlosbeResponse> {
+    override fun getSentenceTranslation(fromLangCode: String, destLangCode: String, phrase: String): Observable<GlosbeResponse> {
         //build a client using retrofit, then get an Observable object from it
         return retrofit.create(RetrofitClient::class.java).getSentenceObservable(fromLangCode, destLangCode, phrase, TM_VAL, FORMAT_VAL, PRETTY_VAL)
     }

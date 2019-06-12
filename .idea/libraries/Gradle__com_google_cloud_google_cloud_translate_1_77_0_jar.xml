@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="Gradle: com.google.cloud:google-cloud-translate:1.77.0@jar">
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.google.cloud/google-cloud-translate/1.77.0/d1ce3580ecd1af408a96bdcb64301ab6907b92fc/google-cloud-translate-1.77.0.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.google.cloud/google-cloud-translate/1.77.0/8756582e8843e78f7a10f24efa5eb65d95067ea1/google-cloud-translate-1.77.0-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

@@ -1,6 +1,8 @@
-package ss.virovitica.honjaku.model
+package ss.virovitica.honjaku.model.response
 
-class GlosbeResponseMapper {
+import ss.virovitica.honjaku.model.SentenceTranslation
+
+class GlosbeResponseMapper{
     companion object {
         fun responseToModel(response: GlosbeResponse): SentenceTranslation {
             //TODO: map from response to SentenceTranslation

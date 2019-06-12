@@ -7,7 +7,6 @@ import ss.virovitica.honjaku.activity.main.view.IMainView
 import ss.virovitica.honjaku.activity.sentence.view.SentenceActivity
 import ss.virovitica.honjaku.activity.sentence.view.SentenceActivity.Companion.SENTENCE_ID_KEY
 import ss.virovitica.honjaku.interactor.ITranslationInteractor
-import ss.virovitica.honjaku.model.Languages.Companion.spinnerIndexToLangCode
 import ss.virovitica.honjaku.model.SentenceTranslation
 import ss.virovitica.honjaku.database.Database.Companion.saveToDatabase
 import ss.virovitica.honjaku.utility.Listener
@@ -19,7 +18,7 @@ class MainPresenter @Inject constructor(private val view: IMainView, private val
     //***IMainPresenter***//
 
     override fun fetchTranslation(toTranslate: String, fromLangIndex: Int, destLangIndex: Int) {
-        translationInteractor.fetchTranslation(toTranslate, spinnerIndexToLangCode(fromLangIndex), spinnerIndexToLangCode(destLangIndex), this)
+        translationInteractor.fetchTranslation(toTranslate, fromLangIndex, destLangIndex, this)
     }
 
     //***Listener***//
