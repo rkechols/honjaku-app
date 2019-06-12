@@ -49,8 +49,8 @@ class WordActivity: AppCompatActivity(), IWordView, ToolbarManager {
         adapter = WordPagerAdapter(supportFragmentManager)
         wordPager.adapter = adapter
         //read the info from the intent of what sentence and what word we want to show first
-        val sentenceID = intent.extras?.getString(SENTENCE_ID_KEY)
-        startPageIndex = intent.extras?.getInt(WORD_INDEX_KEY) ?: -1
+        val sentenceID = intent.getStringExtra(SENTENCE_ID_KEY)
+        startPageIndex = intent.getIntExtra(WORD_INDEX_KEY, -1)
         isNew = true
         if(sentenceID != null) presenter.fetchWords(sentenceID)
     }

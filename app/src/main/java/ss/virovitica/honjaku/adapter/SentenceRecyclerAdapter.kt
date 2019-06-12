@@ -9,8 +9,8 @@ import kotlinx.android.synthetic.main.view_word_summary.view.*
 import org.jetbrains.anko.startActivity
 import org.jetbrains.anko.toast
 import ss.virovitica.honjaku.R
-import ss.virovitica.honjaku.activity.sentence.view.SentenceActivity.Companion.SENTENCE_ID_KEY
 import ss.virovitica.honjaku.activity.word.view.WordActivity
+import ss.virovitica.honjaku.activity.word.view.WordActivity.Companion.SENTENCE_ID_KEY
 import ss.virovitica.honjaku.activity.word.view.WordActivity.Companion.WORD_INDEX_KEY
 import ss.virovitica.honjaku.di.PerActivity
 import ss.virovitica.honjaku.model.WordTranslation

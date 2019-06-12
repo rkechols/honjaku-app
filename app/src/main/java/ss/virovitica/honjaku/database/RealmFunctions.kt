@@ -27,6 +27,7 @@ fun getSentencesFromRealm(): List<SentenceTranslation> {
 fun getSentenceByIDFromRealm(id: String): SentenceTranslation? {
     val realm = Realm.getDefaultInstance()
     val result = realm.where(SentenceTranslation::class.java).equalTo("id", id).findFirst()
+    //result is null...?
     val toReturn = if(result != null) realm.copyFromRealm(result) else null
     realm.close()
     return toReturn
