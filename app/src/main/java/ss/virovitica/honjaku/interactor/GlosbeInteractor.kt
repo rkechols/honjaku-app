@@ -31,12 +31,12 @@ class GlosbeInteractor @Inject constructor(private val client: GlosbeClient): IT
                 .subscribeOn(Schedulers.io())
                 .subscribeWith(object : DisposableObserver<GlosbeResponse>() {
                     override fun onNext(response: GlosbeResponse) {
-                        Log.i("TranslationInteractor", "translation successful")
+                        Log.i("GlosbeInteractor", "translation successful")
                         listener.onSuccess(responseToModel(response))
                         //listener.onSuccess(SentenceTranslation(response.toString()))
                     }
                     override fun onError(e: Throwable) {
-                        Log.e("TranslationInteractor", e.toString())
+                        Log.e("GlosbeInteractor", e.toString())
                         listener.onError()
                     }
                     override fun onComplete() {}

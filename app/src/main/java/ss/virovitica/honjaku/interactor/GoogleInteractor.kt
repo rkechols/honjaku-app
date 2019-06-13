@@ -31,12 +31,12 @@ class GoogleInteractor @Inject constructor(private val client: GoogleClient): IT
                 .subscribeOn(Schedulers.io())
                 .subscribeWith(object : DisposableObserver<GoogleResponse>() {
                     override fun onNext(response: GoogleResponse) {
-                        Log.i("TranslationInteractor", "translation successful")
+                        Log.i("GoogleInteractor", "translation successful")
                         listener.onSuccess(responseToModel(response))
                         //listener.onSuccess(SentenceTranslation(response.toString()))
                     }
                     override fun onError(e: Throwable) {
-                        Log.e("TranslationInteractor", e.toString())
+                        Log.e("GoogleInteractor", e.toString())
                         listener.onError()
                     }
                     override fun onComplete() {}
