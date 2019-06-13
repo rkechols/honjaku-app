@@ -7,14 +7,61 @@
     <string name="to">To:</string>
     <string name="swap_languages">Swap languages</string>
     <string name="swap">swap</string>
-    <string name="powered_by_glosbe">Powered by Glosbe</string>
+    <string name="powered_by">Powered by Microsoft</string>
     <string name="save_translation">save translation</string>
     <string name="view_saved">view saved translations</string>
     <!-- If languagesArray is changed, please also update ss/virovitica/honjaku/model/Languages.kt -->
     <string-array name="languagesArray">
         <item>English</item>
+        <item>Afrikaans</item>
+        <item>Arabic</item>
+        <item>Bangla</item>
+        <item>Bosnian</item>
+        <item>Bulgarian</item>
+        <item>Catalan</item>
+        <item>Chinese Simplified</item>
         <item>Croatian</item>
+        <item>Czech</item>
+        <item>Danish</item>
+        <item>Dutch</item>
+        <item>Estonian</item>
+        <item>Finnish</item>
+        <item>French</item>
+        <item>German</item>
+        <item>Greek</item>
+        <item>Haitian Creole</item>
+        <item>Hebrew</item>
+        <item>Hindi</item>
+        <item>Hmong Daw</item>
+        <item>Hungarian</item>
+        <item>Icelandic</item>
+        <item>Indonesian</item>
+        <item>Italian</item>
+        <item>Japanese</item>
+        <item>Kiswahili</item>
+        <item>Klingon</item>
+        <item>Korean</item>
+        <item>Latvian</item>
+        <item>Lithuanian</item>
+        <item>Malay</item>
+        <item>Maltese</item>
+        <item>Norwegian</item>
+        <item>Persian</item>
+        <item>Polish</item>
+        <item>Portuguese</item>
+        <item>Romanian</item>
+        <item>Russian</item>
         <item>Serbian</item>
+        <item>Slovak</item>
+        <item>Slovenian</item>
         <item>Spanish</item>
+        <item>Swedish</item>
+        <item>Tamil</item>
+        <item>Thai</item>
+        <item>Turkish</item>
+        <item>Ukrainian</item>
+        <item>Urdu</item>
+        <item>Vietnamese</item>
+        <item>Welsh</item>
     </string-array>
 </resources>

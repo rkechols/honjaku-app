@@ -100,7 +100,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/extra_large_gap"
-            android:textSize="@dimen/large_text"
-            android:text="@string/powered_by_glosbe"/>
+            android:textSize="@dimen/normal_text"
+            android:text="@string/powered_by"/>
 
 </LinearLayout>

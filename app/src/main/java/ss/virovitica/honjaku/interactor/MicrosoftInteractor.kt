@@ -27,8 +27,8 @@ class MicrosoftInteractor @Inject constructor(private val client: MicrosoftClien
         disposable = CompositeDisposable()
         disposable?.add(
             client.getSentenceTranslation(
-                Languages.spinnerIndexToLangCode1(fromLangIndex),
-                Languages.spinnerIndexToLangCode1(destLangIndex), toTranslate)
+                Languages.spinnerIndexToLangCodeMicrosoft(fromLangIndex),
+                Languages.spinnerIndexToLangCodeMicrosoft(destLangIndex), toTranslate)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribeWith(object : DisposableObserver<MicrosoftResponse>() {

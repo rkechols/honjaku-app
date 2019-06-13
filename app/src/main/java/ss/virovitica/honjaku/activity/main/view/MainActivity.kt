@@ -61,6 +61,7 @@ class MainActivity : AppCompatActivity(), IMainView, ToolbarManager {
                 translateButton.isEnabled = verifyInput()
             }
         }
+        inputLanguageSpinner.isEnabled = false
         val outputSpinnerAdapter = ArrayAdapter.createFromResource(this, R.array.languagesArray, android.R.layout.simple_spinner_item)
         outputSpinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         outputLanguageSpinner.adapter = outputSpinnerAdapter
@@ -107,6 +108,8 @@ class MainActivity : AppCompatActivity(), IMainView, ToolbarManager {
         outputLangSpinnerIndex = temp
         inputLanguageSpinner.setSelection(inputLangSpinnerIndex)
         outputLanguageSpinner.setSelection(outputLangSpinnerIndex)
+        inputLanguageSpinner.isEnabled = !inputLanguageSpinner.isEnabled
+        outputLanguageSpinner.isEnabled = !outputLanguageSpinner.isEnabled
     }
 
     override fun attemptSend() {
