@@ -5,11 +5,10 @@ import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.observers.DisposableObserver
 import io.reactivex.schedulers.Schedulers
-import ss.virovitica.honjaku.model.Languages
 import ss.virovitica.honjaku.model.Languages.Companion.spinnerIndexToLangCode1
 import ss.virovitica.honjaku.model.SentenceTranslation
-import ss.virovitica.honjaku.model.response.GoogleResponse
-import ss.virovitica.honjaku.model.response.GoogleResponseMapper.Companion.responseToModel
+import ss.virovitica.honjaku.model.response.google.GoogleResponse
+import ss.virovitica.honjaku.model.response.google.GoogleResponseMapper.Companion.responseToModel
 import ss.virovitica.honjaku.net.GoogleClient
 import ss.virovitica.honjaku.utility.Listener
 import javax.inject.Inject

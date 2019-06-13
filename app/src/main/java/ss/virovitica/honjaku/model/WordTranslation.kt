@@ -14,21 +14,19 @@ open class WordTranslation(): RealmObject(), Parcelable {
         }
     }
 
-    //TODO: figure out what the response gives us
-    var originalWord: String? = null //TODO: figure out if this should be mutable, private, etc
+    var translatedValue: String? = null
     var id: String? = UUID.randomUUID().toString()
         private set
-
 
     //***Parcelable***//
 
     protected constructor(parcel: Parcel): this() {
-        originalWord = parcel.readString()
+        translatedValue = parcel.readString()
         id = parcel.readString()
     }
     override fun describeContents() = 0
     override fun writeToParcel(dest: Parcel, flags: Int) {
-        dest.writeString(originalWord)
+        dest.writeString(translatedValue)
         dest.writeString(id)
     }
 }

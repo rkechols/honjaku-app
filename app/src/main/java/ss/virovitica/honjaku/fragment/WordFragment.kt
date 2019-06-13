@@ -38,7 +38,7 @@ class WordFragment: Fragment() {
         val v = inflater.inflate(R.layout.fragment_word, container, false)
         //grab the views
         //load the word  text
-        (v.find(R.id.headerText) as TextView).text = word.originalWord
+        (v.find(R.id.headerText) as TextView).text = word.translatedValue
         //TODO
         return v
     }

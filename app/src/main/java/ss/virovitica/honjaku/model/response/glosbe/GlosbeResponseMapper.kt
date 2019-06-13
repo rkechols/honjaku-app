@@ -1,4 +1,4 @@
-package ss.virovitica.honjaku.model.response
+package ss.virovitica.honjaku.model.response.glosbe
 
 import ss.virovitica.honjaku.model.SentenceTranslation
 

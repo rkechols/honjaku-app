@@ -5,7 +5,7 @@ import retrofit2.Retrofit
 import retrofit2.http.GET
 import retrofit2.http.Query
 import ss.virovitica.honjaku.di.NetModule.Companion.GLOSBE_RETROFIT
-import ss.virovitica.honjaku.model.response.GlosbeResponse
+import ss.virovitica.honjaku.model.response.glosbe.GlosbeResponse
 import javax.inject.Inject
 import javax.inject.Named
 import javax.inject.Singleton

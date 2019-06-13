@@ -44,7 +44,7 @@ class SentenceRecyclerAdapter @Inject constructor(): RecyclerView.Adapter<Senten
             context = itemView.context
             index = indexIn
             id = wordTranslation.id ?: "NULL"
-            itemView.summaryText.text = wordTranslation.originalWord //TODO
+            itemView.summaryText.text = wordTranslation.translatedValue //TODO
         }
 
         override fun onClick(view: View) {

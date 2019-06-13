@@ -16,7 +16,7 @@ class SpoofInteractor: ITranslationInteractor {
         var count = 0
         while(scanner.hasNext()) {
             val word = WordTranslation()
-            word.originalWord = scanner.next() + count++.toString() + spinnerIndexToLangCode3(destLangIndex)
+            word.translatedValue = scanner.next() + count++.toString() + spinnerIndexToLangCode3(destLangIndex)
             list.add(word)
         }
         val sentence = SentenceTranslation(UUID.randomUUID().toString())
