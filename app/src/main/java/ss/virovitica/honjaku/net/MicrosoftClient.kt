@@ -5,6 +5,7 @@ import okhttp3.MediaType
 import okhttp3.RequestBody
 import retrofit2.Retrofit
 import retrofit2.http.Body
+import retrofit2.http.Header
 import retrofit2.http.POST
 import retrofit2.http.Query
 import ss.virovitica.honjaku.di.NetModule.Companion.MICROSOFT_RETROFIT
@@ -22,6 +23,7 @@ class MicrosoftClient @Inject constructor(@Named(MICROSOFT_RETROFIT) private val
         private const val PATH = "dictionary/lookup"
         private const val API_VERSION = "api-version"
         private const val KEY = "key"
+        private const val AUTH = "Ocp-Apim-Subscription-Key"
         private const val FROM = "from"
         private const val TO = "to"
 
@@ -32,12 +34,12 @@ class MicrosoftClient @Inject constructor(@Named(MICROSOFT_RETROFIT) private val
     override fun getSentenceTranslation(fromLangCode: String, destLangCode: String, phrase: String): Observable<MicrosoftResponse> {
         //build a client using retrofit, then get an Observable object from it
         return retrofit.create(RetrofitClient::class.java).getSentenceObservable(API_VERSION_VAL, API_KEY, fromLangCode, destLangCode,
-            RequestBody.create(MediaType.parse("text/plain"), writeMicrosoftRequestJson(phrase)))
+            RequestBody.create(MediaType.parse("application/json"), writeMicrosoftRequestJson(phrase)))
     }
 
     private interface RetrofitClient {
         @POST(PATH)
-        fun getSentenceObservable(@Query(API_VERSION) apiVersion: String, @Query(KEY) apiKey: String,
+        fun getSentenceObservable(@Query(API_VERSION) apiVersion: String, @Header(AUTH) apiKey: String,
                                   @Query(FROM) fromLangCode: String, @Query(TO) toLangCode: String,
                                   @Body jsonRequestBody: RequestBody): Observable<MicrosoftResponse>
     }
