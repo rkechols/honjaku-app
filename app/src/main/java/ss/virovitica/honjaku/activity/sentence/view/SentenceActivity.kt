@@ -44,7 +44,7 @@ class SentenceActivity: AppCompatActivity(), ISentenceView, ToolbarManager {
         //set up the toolbar
         initSaveToolbar()
         enableHomeAsUp { onBackPressed() }
-        toolbarTitle = getString(R.string.app_name)
+        toolbarTitle = resources.getStringArray(R.array.languagesArray)[presenter.languageIndex]
         //set up the RecyclerView
         sentenceRecycler.layoutManager = LinearLayoutManager(this)
         sentenceRecycler.addItemDecoration(DividerItemDecoration(sentenceRecycler.context, DividerItemDecoration.VERTICAL))
