@@ -17,23 +17,23 @@ import javax.inject.Singleton
 @Singleton
 class MicrosoftInteractor @Inject constructor(private val client: MicrosoftClient): ITranslationInteractor {
     //members
-    private var disposable: CompositeDisposable? = null
+    private var tokenDisposable: CompositeDisposable? = null
+    private var fullDisposable: CompositeDisposable? = null
 
     //functions
 
     //***ITranslationInteractor***//
 
-    override fun fetchTranslation(toTranslate: String, fromLangIndex: Int, destLangIndex: Int, listener: Listener<SentenceTranslation>) {
-        disposable = CompositeDisposable()
-        disposable?.add(
-            client.getSentenceTranslation(
-                Languages.spinnerIndexToLangCodeMicrosoft(fromLangIndex),
-                Languages.spinnerIndexToLangCodeMicrosoft(destLangIndex), toTranslate)
+    override fun fetchTokenTranslation(toTranslate: String, fromLangIndex: Int, destLangIndex: Int, listener: Listener<SentenceTranslation>) {
+        tokenDisposable = CompositeDisposable()
+        tokenDisposable?.add(
+            client.getSentenceTranslation(Languages.spinnerIndexToLangCodeMicrosoft(fromLangIndex),
+                Languages.spinnerIndexToLangCodeMicrosoft(destLangIndex), toTranslate, true)
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribeOn(Schedulers.io())
                 .subscribeWith(object : DisposableObserver<MicrosoftResponse>() {
                     override fun onNext(response: MicrosoftResponse) {
-                        Log.i("MicrosoftInteractor", "translation successful")
+                        Log.i("MicrosoftInteractor", "token translation successful")
                         listener.onSuccess(MicrosoftResponseMapper.responseToModel(response))
                     }
                     override fun onError(e: Throwable) {
@@ -45,7 +45,31 @@ class MicrosoftInteractor @Inject constructor(private val client: MicrosoftClien
         )
     }
 
+    override fun fetchFullTranslation(toTranslate: String, fromLangIndex: Int, destLangIndex: Int, listener: Listener<SentenceTranslation>) {
+        tokenDisposable = CompositeDisposable()
+        tokenDisposable?.add(
+            client.getSentenceTranslation(Languages.spinnerIndexToLangCodeMicrosoft(fromLangIndex),
+                Languages.spinnerIndexToLangCodeMicrosoft(destLangIndex), toTranslate, false)
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribeWith(object : DisposableObserver<MicrosoftResponse>() {
+                    override fun onNext(response: MicrosoftResponse) {
+                        Log.i("MicrosoftInteractor", "full translation successful")
+                        listener.onSecondarySuccess(MicrosoftResponseMapper.responseToModel(response))
+                    }
+                    override fun onError(e: Throwable) {
+                        Log.e("MicrosoftInteractor", e.toString())
+                        listener.onError()
+                    }
+                    override fun onComplete() {}
+                })
+        )
+    }
+
     override fun unsubscribe() {
-        if(disposable?.isDisposed == false) disposable?.dispose()
+        if(tokenDisposable?.isDisposed == false) tokenDisposable?.dispose()
+        tokenDisposable = null
+        if(fullDisposable?.isDisposed == false) fullDisposable?.dispose()
+        fullDisposable = null
     }
 }

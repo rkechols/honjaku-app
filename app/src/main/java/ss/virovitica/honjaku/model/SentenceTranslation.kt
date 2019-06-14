@@ -13,6 +13,7 @@ open class SentenceTranslation(): RealmObject() {
     lateinit var id: String
         private set
     var isCurrent: Boolean = false
+    var isTokenized: Boolean = false
 
     //constructor
     constructor(idIn: String): this() {

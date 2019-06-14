@@ -9,6 +9,7 @@ fun saveToRealm(sentenceTranslation: SentenceTranslation) {
     realm.executeTransaction {
         if(sentenceTranslation.isCurrent) {
             realm.where(SentenceTranslation::class.java).equalTo("isCurrent", true)
+                .equalTo("isTokenized", sentenceTranslation.isTokenized)
                 .findAll().deleteAllFromRealm()
         }
         it.copyToRealm(sentenceTranslation)

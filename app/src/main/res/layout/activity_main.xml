@@ -4,123 +4,138 @@
         xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:gravity="center_horizontal"
         android:orientation="vertical"
         tools:context=".activity.main.view.MainActivity">
 
     <include layout="@layout/toolbar"/>
 
-    <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:padding="@dimen/large_gap"
-            android:textSize="@dimen/extra_large_text"
-            android:text="@string/app_name"/>
-
-    <RelativeLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:padding="@dimen/normal_gap"
-            android:gravity="center_vertical"
-            android:id="@+id/mainRelativeLayout">
-
-        <GridLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/languageGrid"
-                android:rowCount="2"
-                android:columnCount="2"
-                android:layout_alignParentStart="true"
-                android:layout_alignParentLeft="true"
-                android:layout_toStartOf="@id/swapLanguagesButton"
-                android:layout_toLeftOf="@id/swapLanguagesButton">
-
-            <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:padding="@dimen/small_gap"
-                    android:layout_row="0"
-                    android:layout_column="0"
-                    android:text="@string/from"/>
-
-            <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:padding="@dimen/small_gap"
-                    android:layout_row="1"
-                    android:layout_column="0"
-                    android:text="@string/to"/>
-
-            <Spinner
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_margin="@dimen/small_gap"
-                    android:layout_row="0"
-                    android:layout_column="1"
-                    android:id="@+id/inputLanguageSpinner"/>
-
-            <Spinner
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_margin="@dimen/small_gap"
-                    android:layout_row="1"
-                    android:layout_column="1"
-                    android:id="@+id/outputLanguageSpinner"/>
-
-        </GridLayout>
-
-        <Button
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:id="@+id/swapLanguagesButton"
-                android:layout_centerVertical="true"
-                android:text="@string/swap"
-                android:contentDescription="@string/swap_languages"
-                android:layout_alignParentEnd="true"
-                android:layout_alignParentRight="true"/>
-
-    </RelativeLayout>
-
-    <RelativeLayout
+    <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_margin="@dimen/normal_gap"
-            android:orientation="horizontal">
+            android:layout_height="match_parent">
 
-        <EditText
+        <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_toStartOf="@id/clearButton"
-                android:layout_toLeftOf="@id/clearButton"
-                android:id="@+id/inputText"
-                android:inputType="textCapSentences"
-                android:imeOptions="actionSearch"
-                android:hint="@string/enter_text_to_translate"/>
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
 
-        <ImageButton
-                android:layout_width="@dimen/clear_button_size"
-                android:layout_height="@dimen/clear_button_size"
-                android:layout_centerVertical="true"
-                android:layout_alignParentEnd="true"
-                android:layout_alignParentRight="true"
-                android:src="@android:drawable/ic_menu_close_clear_cancel"
-                android:contentDescription="@string/clear_text"
-                android:id="@+id/clearButton"
-                style="?android:attr/borderlessButtonStyle"/>
+            <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/large_gap"
+                    android:textSize="@dimen/extra_large_text"
+                    android:text="@string/app_name"/>
 
-    </RelativeLayout>
+            <RelativeLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/normal_gap"
+                    android:gravity="center_vertical"
+                    android:id="@+id/mainRelativeLayout">
 
-    <Button
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:id="@+id/translateButton"
-            android:text="@string/translate"/>
+                <GridLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/languageGrid"
+                        android:rowCount="2"
+                        android:columnCount="2"
+                        android:layout_alignParentStart="true"
+                        android:layout_alignParentLeft="true"
+                        android:layout_toStartOf="@id/swapLanguagesButton"
+                        android:layout_toLeftOf="@id/swapLanguagesButton">
 
-    <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="@dimen/extra_large_gap"
-            android:textSize="@dimen/normal_text"
-            android:text="@string/powered_by"/>
+                    <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="end|center_vertical"
+                            android:padding="@dimen/small_gap"
+                            android:layout_row="0"
+                            android:layout_column="0"
+                            android:text="@string/from"/>
+
+                    <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="end|center_vertical"
+                            android:padding="@dimen/small_gap"
+                            android:layout_row="1"
+                            android:layout_column="0"
+                            android:text="@string/to"/>
+
+                    <Spinner
+                            android:layout_width="@dimen/language_spinner_width"
+                            android:layout_height="wrap_content"
+                            style="@android:style/Widget.Spinner"
+                            android:layout_row="0"
+                            android:layout_column="1"
+                            android:id="@+id/inputLanguageSpinner"/>
+
+                    <Spinner
+                            android:layout_width="@dimen/language_spinner_width"
+                            android:layout_height="wrap_content"
+                            style="@android:style/Widget.Spinner"
+                            android:layout_row="1"
+                            android:layout_column="1"
+                            android:id="@+id/outputLanguageSpinner"/>
+
+                </GridLayout>
+
+                <Button
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/swapLanguagesButton"
+                        android:layout_centerVertical="true"
+                        android:text="@string/swap"
+                        android:contentDescription="@string/swap_languages"
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentRight="true"/>
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/normal_gap"
+                    android:orientation="horizontal">
+
+                <EditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_toStartOf="@id/clearButton"
+                        android:layout_toLeftOf="@id/clearButton"
+                        android:id="@+id/inputText"
+                        android:inputType="textCapSentences"
+                        android:imeOptions="actionSearch"
+                        android:hint="@string/enter_text_to_translate"/>
+
+                <ImageButton
+                        android:layout_width="@dimen/clear_button_size"
+                        android:layout_height="@dimen/clear_button_size"
+                        android:layout_centerVertical="true"
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentRight="true"
+                        android:src="@android:drawable/ic_menu_close_clear_cancel"
+                        android:contentDescription="@string/clear_text"
+                        android:id="@+id/clearButton"
+                        style="?android:attr/borderlessButtonStyle"/>
+
+            </RelativeLayout>
+
+            <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/translateButton"
+                    android:text="@string/translate"/>
+
+            <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/extra_large_gap"
+                    android:textSize="@dimen/normal_text"
+                    android:text="@string/powered_by"/>
+
+        </LinearLayout>
+
+    </ScrollView>
 
 </LinearLayout>

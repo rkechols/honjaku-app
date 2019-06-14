@@ -30,10 +30,10 @@ class MicrosoftClient @Inject constructor(@Named(MICROSOFT_RETROFIT) private val
         private const val API_VERSION_VAL = "3.0"
     }
 
-    override fun getSentenceTranslation(fromLangCode: String, destLangCode: String, phrase: String): Observable<MicrosoftResponse> {
+    override fun getSentenceTranslation(fromLangCode: String, destLangCode: String, phrase: String, tokenize: Boolean): Observable<MicrosoftResponse> {
         //build a client using retrofit, then get an Observable object from it
         return retrofit.create(RetrofitClient::class.java).getSentenceObservable(API_KEY, API_VERSION_VAL, fromLangCode, destLangCode,
-            RequestBody.create(MediaType.parse("application/json"), writeMicrosoftRequestJson(phrase)))
+            RequestBody.create(MediaType.parse("application/json"), writeMicrosoftRequestJson(phrase, tokenize)))
     }
 
     private interface RetrofitClient {

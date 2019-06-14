@@ -17,7 +17,7 @@ import javax.inject.Inject
 class WordActivity: AppCompatActivity(), IWordView, ToolbarManager {
     companion object {
         const val WORD_INDEX_KEY = "ss.virovitica.honjaku.activity.word.view.WordActivity.WORD_INDEX_KEY"
-        const val SENTENCE_ID_KEY = "ss.virovitica.honjaku.activity.word.view.WordActivity.SENTENCE_ID_KEY"
+        const val SENTENCE_ID_KEY = "ss.virovitica.honjaku.activity.word.view.WordActivity.SENTENCE_TOKENIZED_ID_KEY"
     }
     //members
     override val ctx: Context
@@ -44,7 +44,7 @@ class WordActivity: AppCompatActivity(), IWordView, ToolbarManager {
         //set up the toolbar
         initSaveToolbar()
         enableHomeAsUp { onBackPressed() }
-        toolbarTitle = getString(R.string.app_name)
+        resources.getStringArray(R.array.languagesArray)[presenter.languageIndex]
         //set up the pager adapter
         adapter = WordPagerAdapter(supportFragmentManager)
         wordPager.adapter = adapter
