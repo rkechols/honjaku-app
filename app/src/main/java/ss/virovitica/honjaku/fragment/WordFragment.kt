@@ -38,8 +38,8 @@ class WordFragment: Fragment() {
         val v = inflater.inflate(R.layout.fragment_word, container, false)
         //grab the views
         //load the word  text
-        (v.find(R.id.headerText) as TextView).text = word.displaySource + "\n" + word.prettyTranslationDetail()
-        //TODO
+        (v.find(R.id.headerText) as TextView).text = word.displaySource
+        (v.find(R.id.detailText) as TextView).text = word.prettyTranslationDetail()
         return v
     }
 }

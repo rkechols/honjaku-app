@@ -44,7 +44,7 @@ class WordActivity: AppCompatActivity(), IWordView, ToolbarManager {
         //set up the toolbar
         initSaveToolbar()
         enableHomeAsUp { onBackPressed() }
-        resources.getStringArray(R.array.languagesArray)[presenter.languageIndex]
+        toolbarTitle = resources.getStringArray(R.array.languagesArray)[presenter.languageIndex]
         //set up the pager adapter
         adapter = WordPagerAdapter(supportFragmentManager)
         wordPager.adapter = adapter

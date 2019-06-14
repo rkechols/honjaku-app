@@ -44,16 +44,15 @@ class SentenceRecyclerAdapter @Inject constructor(): RecyclerView.Adapter<Senten
             context = itemView.context
             index = indexIn
             id = wordTranslation.id ?: "NULL"
-            itemView.summaryText.text = context.getString(R.string.numbered_text_holder, indexIn+1, wordTranslation.displaySource)
+            itemView.headerText.text = context.getString(R.string.numbered_text_holder, indexIn+1, wordTranslation.displaySource)
             var summary = wordTranslation.prettyTranslationSummary()
             if(summary.isEmpty()) {
                 summary = context.getString(R.string.no_translation)
             }
-            itemView.displayTargetListText.text = summary
+            itemView.summaryText.text = summary
         }
 
         override fun onClick(view: View) {
-            itemView.context.toast("clicked ${id.substring(0..5)}")
             itemView.context.startActivity<WordActivity>(SENTENCE_ID_KEY to sentenceID, WORD_INDEX_KEY to index)
         }
     }

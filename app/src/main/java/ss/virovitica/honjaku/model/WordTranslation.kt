@@ -52,8 +52,25 @@ open class WordTranslation(): RealmObject(), Parcelable {
 
     fun prettyTranslationDetail(): String {
         val builder = StringBuilder()
-        //TODO
-        builder.append("THIS WILL BE A PRETTY DETAIL\nGORGEOUS.")
+        translations.forEachIndexed { i, translationUnit ->
+            builder.append(i + 1)
+            builder.append(". ")
+            if(translationUnit.prefixWord != "") {
+                builder.append('[')
+                builder.append(translationUnit.prefixWord)
+                builder.append("] ")
+            }
+            builder.append(translationUnit.displayTarget)
+            builder.append(" (")
+            builder.append(translationUnit.posTag)
+            builder.append(')')
+            if(i < translations.size - 1 || translationUnit.backTranslations.size != 0) builder.append('\n')
+            translationUnit.backTranslations.forEachIndexed{ j, backTranslation ->
+                builder.append(backTranslation.displayText)
+                if(j < translationUnit.backTranslations.size - 1) builder.append(", ")
+            }
+            if (i < translations.size - 1) builder.append("\n\n")
+        }
         return builder.toString()
     }
 

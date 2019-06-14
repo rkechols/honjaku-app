@@ -18,5 +18,5 @@ class AppModule(private val app: HonjakuApp) {
     internal fun provideWordModule(): WordModule = WordModule()
     //TODO: add other activity/fragment modules
     @Provides @Singleton
-    fun provideInteractor(interactor: MicrosoftInteractor): ITranslationInteractor = interactor //TODO: change input Interactor type
+    fun provideInteractor(interactor: MicrosoftInteractor): ITranslationInteractor = interactor
 }
