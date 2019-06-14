@@ -24,8 +24,11 @@ open class WordTranslation(): RealmObject(), Parcelable {
         private set
     var displaySource: String? = null
         private set
-    lateinit var translations: RealmList<TranslationUnit>
-        private set
+    var translations: RealmList<TranslationUnit> = RealmList()
+        private set(value) {
+            Collections.sort(value, compareBy {it.confidence})
+            field = value
+        }
 
     constructor(responseUnit: ResponseUnit): this() {
         normalizedSource = responseUnit.normalizedSource
@@ -38,8 +41,12 @@ open class WordTranslation(): RealmObject(), Parcelable {
 
     fun prettyTranslationSummary(): String {
         val builder = StringBuilder()
-        //TODO
-        builder.append("THIS WILL BE A PRETTY SUMMARY\nYEP.\nBEAUTIFUL.")
+        translations.forEachIndexed { i, translationUnit ->
+            builder.append(i+1)
+            builder.append(". ")
+            builder.append(translationUnit.displayTarget)
+            if(i < translations.size-1) builder.append(", ")
+        }
         return builder.toString()
     }
 

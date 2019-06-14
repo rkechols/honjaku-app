@@ -9,10 +9,18 @@ import ss.virovitica.honjaku.activity.sentence.view.SentenceActivity.Companion.S
 import ss.virovitica.honjaku.interactor.ITranslationInteractor
 import ss.virovitica.honjaku.model.SentenceTranslation
 import ss.virovitica.honjaku.database.Database.Companion.saveToDatabase
+import ss.virovitica.honjaku.utility.DelegatesExt
 import ss.virovitica.honjaku.utility.Listener
 import javax.inject.Inject
 
 class MainPresenter @Inject constructor(private val view: IMainView, private val translationInteractor: ITranslationInteractor): IMainPresenter, Listener<SentenceTranslation> {
+    companion object {
+        internal const val LANGUAGE_INDEX_PREFERENCE = "ss.virovitica.honjaku.activity.main.LANGUAGE_INDEX_PREFERENCE"
+    }
+
+    //members
+    override var languageIndex: Int by DelegatesExt.intPreference(view.ctx, LANGUAGE_INDEX_PREFERENCE, 1)
+
     //functions
 
     //***IMainPresenter***//

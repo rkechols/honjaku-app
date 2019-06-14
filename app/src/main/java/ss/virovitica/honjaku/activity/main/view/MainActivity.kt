@@ -36,6 +36,7 @@ class MainActivity : AppCompatActivity(), IMainView, ToolbarManager {
 
     @Inject fun inject(presenter: IMainPresenter) {
         this.presenter = presenter
+        outputLangSpinnerIndex = presenter.languageIndex
     }
 
     //***AppCompatActivity***//
@@ -59,6 +60,7 @@ class MainActivity : AppCompatActivity(), IMainView, ToolbarManager {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                 inputLangSpinnerIndex = position
                 translateButton.isEnabled = verifyInput()
+                updateLangPreference()
             }
         }
         inputLanguageSpinner.isEnabled = false
@@ -73,6 +75,7 @@ class MainActivity : AppCompatActivity(), IMainView, ToolbarManager {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                 outputLangSpinnerIndex = position
                 translateButton.isEnabled = verifyInput()
+                updateLangPreference()
             }
         }
         //set up the button for swap languages
@@ -110,6 +113,7 @@ class MainActivity : AppCompatActivity(), IMainView, ToolbarManager {
         outputLanguageSpinner.setSelection(outputLangSpinnerIndex)
         inputLanguageSpinner.isEnabled = !inputLanguageSpinner.isEnabled
         outputLanguageSpinner.isEnabled = !outputLanguageSpinner.isEnabled
+        updateLangPreference()
     }
 
     override fun attemptSend() {
@@ -125,5 +129,10 @@ class MainActivity : AppCompatActivity(), IMainView, ToolbarManager {
 
     private fun sendInput() {
         presenter.fetchTranslation(inputTextString, inputLangSpinnerIndex, outputLangSpinnerIndex)
+    }
+
+    private fun updateLangPreference() {
+        if(inputLangSpinnerIndex == 0) presenter.languageIndex = outputLangSpinnerIndex
+        else presenter.languageIndex = inputLangSpinnerIndex
     }
 }

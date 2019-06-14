@@ -20,3 +20,4 @@ fun writeMicrosoftRequestJson(phrase: String): String {
     out.append("]")
     return out.toString()
 }
+

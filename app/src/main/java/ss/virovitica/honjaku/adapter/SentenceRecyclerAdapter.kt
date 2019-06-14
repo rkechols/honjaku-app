@@ -44,7 +44,7 @@ class SentenceRecyclerAdapter @Inject constructor(): RecyclerView.Adapter<Senten
             context = itemView.context
             index = indexIn
             id = wordTranslation.id ?: "NULL"
-            itemView.summaryText.text = wordTranslation.displaySource
+            itemView.summaryText.text = context.getString(R.string.numbered_text_holder, indexIn+1, wordTranslation.displaySource)
             itemView.displayTargetListText.text = wordTranslation.prettyTranslationSummary()
         }
 

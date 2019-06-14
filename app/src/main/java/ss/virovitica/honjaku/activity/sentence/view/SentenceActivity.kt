@@ -3,6 +3,7 @@ package ss.virovitica.honjaku.activity.sentence.view
 import android.content.Context
 import android.os.Bundle
 import android.support.v7.app.AppCompatActivity
+import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.Toolbar
 import dagger.android.AndroidInjection
@@ -46,6 +47,7 @@ class SentenceActivity: AppCompatActivity(), ISentenceView, ToolbarManager {
         toolbarTitle = getString(R.string.app_name)
         //set up the RecyclerView
         sentenceRecycler.layoutManager = LinearLayoutManager(this)
+        sentenceRecycler.addItemDecoration(DividerItemDecoration(sentenceRecycler.context, DividerItemDecoration.VERTICAL))
         sentenceRecycler.adapter = adapter
         //pull the SentenceTranslation id from the Intent
         val sentenceID = intent.getStringExtra(SENTENCE_ID_KEY)
@@ -57,5 +59,6 @@ class SentenceActivity: AppCompatActivity(), ISentenceView, ToolbarManager {
 
     override fun setSentence(sentence: SentenceTranslation) {
         adapter.sentence = sentence
+
     }
 }
