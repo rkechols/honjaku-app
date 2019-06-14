@@ -81,14 +81,34 @@
 
     </RelativeLayout>
 
-    <EditText
+    <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="@dimen/extra_large_gap"
-            android:id="@+id/inputText"
-            android:inputType="textCapSentences"
-            android:imeOptions="actionSearch"
-            android:hint="@string/enter_text_to_translate"/>
+            android:layout_margin="@dimen/normal_gap"
+            android:orientation="horizontal">
+
+        <EditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_toStartOf="@id/clearButton"
+                android:layout_toLeftOf="@id/clearButton"
+                android:id="@+id/inputText"
+                android:inputType="textCapSentences"
+                android:imeOptions="actionSearch"
+                android:hint="@string/enter_text_to_translate"/>
+
+        <ImageButton
+                android:layout_width="@dimen/clear_button_size"
+                android:layout_height="@dimen/clear_button_size"
+                android:layout_centerVertical="true"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentRight="true"
+                android:src="@android:drawable/ic_menu_close_clear_cancel"
+                android:contentDescription="@string/clear_text"
+                android:id="@+id/clearButton"
+                style="?android:attr/borderlessButtonStyle"/>
+
+    </RelativeLayout>
 
     <Button
             android:layout_width="wrap_content"

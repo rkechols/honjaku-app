@@ -99,6 +99,8 @@ class MainActivity : AppCompatActivity(), IMainView, ToolbarManager {
                 return false //event not handled here
             }
         })
+        //set up the clear button
+        clearButton.setOnClickListener { inputText.setText("") }
         //set up the button for translate
         translateButton.setOnClickListener { attemptSend() }
     }
