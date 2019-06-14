@@ -9,7 +9,7 @@ class MicrosoftResponseMapper {
     companion object {
         fun responseToModel(response: MicrosoftResponse): SentenceTranslation {
             val list = RealmList<WordTranslation>()
-            response.filter { it.translations.isNotEmpty() }.forEach {
+            response.forEach {
                 list.add(WordTranslation(it))
             }
             val sentence = SentenceTranslation(UUID.randomUUID().toString())

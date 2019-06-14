@@ -42,10 +42,10 @@ open class WordTranslation(): RealmObject(), Parcelable {
     fun prettyTranslationSummary(): String {
         val builder = StringBuilder()
         translations.forEachIndexed { i, translationUnit ->
-            builder.append(i+1)
+            builder.append(i + 1)
             builder.append(". ")
             builder.append(translationUnit.displayTarget)
-            if(i < translations.size-1) builder.append(", ")
+            if (i < translations.size - 1) builder.append(", ")
         }
         return builder.toString()
     }

@@ -8,7 +8,7 @@ open class SentenceTranslation(): RealmObject() {
         get() = words.size
     operator fun get(index: Int) = words[index]
 
-    //members //TODO
+    //members
     lateinit var words: RealmList<WordTranslation>
     lateinit var id: String
         private set

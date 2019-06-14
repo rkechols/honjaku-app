@@ -59,6 +59,5 @@ class SentenceActivity: AppCompatActivity(), ISentenceView, ToolbarManager {
 
     override fun setSentence(sentence: SentenceTranslation) {
         adapter.sentence = sentence
-
     }
 }
