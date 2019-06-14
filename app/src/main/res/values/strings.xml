@@ -13,6 +13,7 @@
     <string name="numbered_text_holder">%1$d. %2$s</string>
     <string name="no_translation">(No translation found)</string>
     <string name="clear_text">clear text</string>
+    <string name="select_differing_languages">Select differing languages</string>
     <!-- If languagesArray is changed, please also update ss/virovitica/honjaku/model/Languages.kt -->
     <string-array name="languagesArray">
         <item>English</item>
