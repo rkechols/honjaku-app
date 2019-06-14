@@ -28,15 +28,12 @@ class MainActivity : AppCompatActivity(), IMainView, ToolbarManager {
         get() = this
     override val toolbar: Toolbar by lazy { find<Toolbar>(R.id.toolbar) }
     private lateinit var presenter: IMainPresenter
-    private var inputLangSpinnerIndex = 0
-    private var outputLangSpinnerIndex = 1
     private var inputTextString = ""
 
     //functions
 
     @Inject fun inject(presenter: IMainPresenter) {
         this.presenter = presenter
-        outputLangSpinnerIndex = presenter.languageIndex
     }
 
     //***AppCompatActivity***//
@@ -52,13 +49,12 @@ class MainActivity : AppCompatActivity(), IMainView, ToolbarManager {
         val inputSpinnerAdapter = ArrayAdapter.createFromResource(this, R.array.languagesArray, android.R.layout.simple_spinner_item)
         inputSpinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         inputLanguageSpinner.adapter = inputSpinnerAdapter
-        inputLanguageSpinner.setSelection(inputLangSpinnerIndex)
+        inputLanguageSpinner.setSelection(0)
         inputLanguageSpinner.onItemSelectedListener = object: AdapterView.OnItemSelectedListener{
             override fun onNothingSelected(parent: AdapterView<*>?) {
                 Log.i("inputLanguageSpinner", "Nothing selected")
             }
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-                inputLangSpinnerIndex = position
                 translateButton.isEnabled = verifyInput()
                 updateLangPreference()
             }
@@ -67,13 +63,12 @@ class MainActivity : AppCompatActivity(), IMainView, ToolbarManager {
         val outputSpinnerAdapter = ArrayAdapter.createFromResource(this, R.array.languagesArray, android.R.layout.simple_spinner_item)
         outputSpinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         outputLanguageSpinner.adapter = outputSpinnerAdapter
-        outputLanguageSpinner.setSelection(outputLangSpinnerIndex)
+        outputLanguageSpinner.setSelection(presenter.languageIndex)
         outputLanguageSpinner.onItemSelectedListener = object: AdapterView.OnItemSelectedListener{
             override fun onNothingSelected(parent: AdapterView<*>?) {
                 Log.i("outputLanguageSpinner", "Nothing selected")
             }
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-                outputLangSpinnerIndex = position
                 translateButton.isEnabled = verifyInput()
                 updateLangPreference()
             }
@@ -108,14 +103,19 @@ class MainActivity : AppCompatActivity(), IMainView, ToolbarManager {
     //***IMainView***//
 
     override fun swapLanguages() {
-        val temp = inputLangSpinnerIndex
-        inputLangSpinnerIndex = outputLangSpinnerIndex
-        outputLangSpinnerIndex = temp
-        inputLanguageSpinner.setSelection(inputLangSpinnerIndex)
-        outputLanguageSpinner.setSelection(outputLangSpinnerIndex)
-        inputLanguageSpinner.isEnabled = !inputLanguageSpinner.isEnabled
-        outputLanguageSpinner.isEnabled = !outputLanguageSpinner.isEnabled
-        updateLangPreference()
+        inputLanguageSpinner.isEnabled = false
+        outputLanguageSpinner.isEnabled = false
+        val inputNotEnglish = (inputLanguageSpinner.selectedItemPosition != 0)
+        if(inputNotEnglish){
+            outputLanguageSpinner.setSelection(inputLanguageSpinner.selectedItemPosition)
+            inputLanguageSpinner.setSelection(0)
+            outputLanguageSpinner.isEnabled = true
+        }
+        else {
+            inputLanguageSpinner.setSelection(outputLanguageSpinner.selectedItemPosition)
+            outputLanguageSpinner.setSelection(0)
+            inputLanguageSpinner.isEnabled = true
+        }
     }
 
     override fun attemptSend() {
@@ -130,11 +130,11 @@ class MainActivity : AppCompatActivity(), IMainView, ToolbarManager {
     }
 
     private fun sendInput() {
-        presenter.fetchTranslation(inputTextString, inputLangSpinnerIndex, outputLangSpinnerIndex)
+        presenter.fetchTranslation(inputTextString, inputLanguageSpinner.selectedItemPosition, outputLanguageSpinner.selectedItemPosition)
     }
 
     private fun updateLangPreference() {
-        if(inputLangSpinnerIndex == 0) presenter.languageIndex = outputLangSpinnerIndex
-        else presenter.languageIndex = inputLangSpinnerIndex
+        if(inputLanguageSpinner.selectedItemPosition != 0) presenter.languageIndex = inputLanguageSpinner.selectedItemPosition
+        else presenter.languageIndex = outputLanguageSpinner.selectedItemPosition
     }
 }
