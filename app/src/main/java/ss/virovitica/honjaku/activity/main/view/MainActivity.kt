@@ -119,12 +119,12 @@ class MainActivity : AppCompatActivity(), IMainView, ToolbarManager {
     }
 
     override fun attemptSend() {
-        if(inputLanguageSpinner.selectedItemPosition == outputLanguageSpinner.selectedItemPosition) {
-            toast(getString(R.string.select_differing_languages))
-            return
+        when {
+            inputLanguageSpinner.selectedItemPosition == outputLanguageSpinner.selectedItemPosition ->
+                toast(getString(R.string.select_differing_languages))
+            verifyInput() -> sendInput()
+            else -> toast(getString(R.string.enter_text_to_translate))
         }
-        if(verifyInput()) sendInput()
-        else toast(getString(R.string.enter_text_to_translate))
     }
 
     //***private***//
