@@ -2,8 +2,10 @@ package ss.virovitica.honjaku.utility
 
 import android.support.v7.graphics.drawable.DrawerArrowDrawable
 import android.support.v7.widget.Toolbar
+import org.jetbrains.anko.startActivity
 import org.jetbrains.anko.toast
 import ss.virovitica.honjaku.R
+import ss.virovitica.honjaku.activity.save.view.SaveActivity
 
 interface ToolbarManager {
     val toolbar: Toolbar
@@ -18,7 +20,7 @@ interface ToolbarManager {
         toolbar.inflateMenu(R.menu.menu_save)
         toolbar.setOnMenuItemClickListener{
             when(it.itemId){
-                R.id.action_save -> toolbar.ctx.toast("pushed the save button") //TODO: toolbar.ctx.startActivity<SettingsActivity>()
+                R.id.action_save -> toolbar.ctx.startActivity<SaveActivity>()
                 else -> toolbar.ctx.toast("Unknown option")
             }
             true
@@ -29,7 +31,7 @@ interface ToolbarManager {
         toolbar.inflateMenu(R.menu.menu_view_saved)
         toolbar.setOnMenuItemClickListener{
             when(it.itemId){
-                R.id.action_view_saved -> toolbar.ctx.toast("pushed the view saved button") //TODO
+                R.id.action_view_saved -> toolbar.ctx.startActivity<SaveActivity>()
                 else -> toolbar.ctx.toast("Unknown option")
             }
             true

@@ -24,5 +24,7 @@
         </activity>
         <activity android:name=".activity.word.view.WordActivity">
         </activity>
+        <activity android:name=".activity.save.view.SaveActivity">
+        </activity>
     </application>
 </manifest>
