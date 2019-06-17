@@ -34,7 +34,9 @@ class MainPresenter @Inject constructor(private val view: IMainView, private val
 
     override fun onSuccess(result: SentenceTranslation) {
         result.isCurrent = true
-        result.isTokenized = true
+        for(word in result.words) {
+            word.isCurrent = true
+        }
         saveToDatabase(result)
         tokenizedID = result.id
         if(tokenizedID != ""){ //we did successfully get a sentence

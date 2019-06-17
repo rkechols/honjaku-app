@@ -29,6 +29,8 @@ open class WordTranslation(): RealmObject(), Parcelable {
             Collections.sort(value, compareBy {it.confidence})
             field = value
         }
+    var isCurrent: Boolean = false
+    var inSentence: Boolean = true
 
     constructor(responseUnit: ResponseUnit): this() {
         normalizedSource = responseUnit.normalizedSource
@@ -81,6 +83,7 @@ open class WordTranslation(): RealmObject(), Parcelable {
         normalizedSource = parcel.readString()
         displaySource = parcel.readString()
         parcel.readTypedList(translations, TranslationUnit.CREATOR)
+        isCurrent = (parcel.readInt() != 0)
     }
     override fun describeContents() = 0
     override fun writeToParcel(dest: Parcel, flags: Int) {
@@ -88,5 +91,6 @@ open class WordTranslation(): RealmObject(), Parcelable {
         dest.writeString(normalizedSource)
         dest.writeString(displaySource)
         dest.writeTypedList(translations)
+        dest.writeInt(if(isCurrent) 1 else 0)
     }
 }

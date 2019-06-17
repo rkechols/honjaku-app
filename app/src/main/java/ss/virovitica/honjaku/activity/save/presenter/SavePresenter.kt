@@ -11,7 +11,6 @@ class SavePresenter @Inject constructor(): ISavePresenter {
     }
 
     override fun save(sentenceToSave: SentenceTranslation) {
-        sentenceToSave.isCurrent = false
         Database.saveToDatabase(sentenceToSave)
     }
 

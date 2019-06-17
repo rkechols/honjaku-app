@@ -63,11 +63,18 @@ class SaveActivity: AppCompatActivity(), ISaveView, ToolbarManager {
                 val sentenceToSave = presenter.getSentence(sentenceID)
                     ?: throw SentenceException("sentence not retrieved through presenter")
                 if (wordIndex == -1) { //trying to save a sentence
+                    sentenceToSave.isCurrent = false
+                    for(word in sentenceToSave.words) {
+                        word.isCurrent = false
+                        word.inSentence = true
+                    }
                     presenter.save(sentenceToSave)
                 }
                 else { //trying to save a word
                     val wordToSave = sentenceToSave.words[wordIndex]
                         ?: throw SentenceException("word not found in sentence")
+                    wordToSave.isCurrent = false
+                    wordToSave.inSentence = false
                     presenter.save(wordToSave)
                 }
                 adapter.loadData()

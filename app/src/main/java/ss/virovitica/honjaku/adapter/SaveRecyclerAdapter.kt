@@ -65,6 +65,8 @@ class SaveRecyclerAdapter(private val context: Context): RecyclerView.Adapter<Re
             SentenceViewHolder(view)
         } else { //word
             val view = inflater.inflate(R.layout.view_word_summary, parent, false)
+            //view.headerText.textSize = context.resources.getDimension(R.dimen.normal_text)
+            //view.summaryText.textSize = context.resources.getDimension(R.dimen.small_text) //TODO
             WordViewHolder(view)
         }
     }

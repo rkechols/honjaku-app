@@ -9,7 +9,8 @@ fun saveToRealm(sentenceTranslation: SentenceTranslation) {
     realm.executeTransaction {
         if(sentenceTranslation.isCurrent) {
             realm.where(SentenceTranslation::class.java).equalTo("isCurrent", true)
-                .equalTo("isTokenized", sentenceTranslation.isTokenized)
+                .findAll().deleteAllFromRealm()
+            realm.where(WordTranslation::class.java).equalTo("isCurrent", true)
                 .findAll().deleteAllFromRealm()
         }
         it.copyToRealm(sentenceTranslation)
@@ -44,7 +45,8 @@ fun getSentenceByIDFromRealm(id: String): SentenceTranslation? {
 
 fun getWordsFromRealm(): List<WordTranslation> {
     val realm = Realm.getDefaultInstance()
-    val result = realm.where(WordTranslation::class.java).findAll()
+    val result = realm.where(WordTranslation::class.java)
+        .equalTo("isCurrent", false).equalTo("inSentence", false).findAll()
     val toReturn = realm.copyFromRealm(result)
     realm.close()
     return toReturn
