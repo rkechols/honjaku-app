@@ -14,8 +14,8 @@ class SentencePresenter @Inject constructor(private val view: ISentenceView): IS
 
     //***ISentencePresenter***//
 
-    override fun fetchSentence(id: String) {
+    override fun fetchSentence(id: String, tokenized: Boolean) {
         val sentence = getSentenceByID(id)
-        if(sentence != null) view.setSentence(sentence)
+        if(sentence != null) view.setSentenceList(sentence)
     }
 }

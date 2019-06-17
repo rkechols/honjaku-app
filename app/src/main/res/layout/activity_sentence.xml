@@ -7,9 +7,25 @@
 
     <include layout="@layout/toolbar"/>
 
-    <android.support.v7.widget.RecyclerView
+    <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:id="@+id/sentenceRecycler"/>
+            android:layout_height="match_parent">
+
+        <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="@dimen/normal_gap"
+                android:textSize="@dimen/large_text"
+                android:layout_alignParentTop="true"
+                android:id="@+id/sentenceFullTranslationText"
+                android:background="@drawable/rectangle"/>
+
+        <android.support.v7.widget.RecyclerView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:id="@+id/sentenceRecycler"
+                android:layout_below="@id/sentenceFullTranslationText"/>
+
+    </RelativeLayout>
 
 </LinearLayout>

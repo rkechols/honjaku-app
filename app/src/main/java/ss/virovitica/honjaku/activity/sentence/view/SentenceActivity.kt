@@ -19,7 +19,6 @@ import javax.inject.Inject
 class SentenceActivity: AppCompatActivity(), ISentenceView, ToolbarManager {
     companion object {
         const val SENTENCE_TOKENIZED_ID_KEY = "ss.virovitica.honjaku.activity.sentence.view.SentenceActivity.SENTENCE_TOKENIZED_ID_KEY"
-        const val SENTENCE_FULL_ID_KEY = "ss.virovitica.honjaku.activity.sentence.view.SentenceActivity.SENTENCE_FULL_ID_KEY"
     }
     //members
     override val ctx: Context
@@ -50,15 +49,16 @@ class SentenceActivity: AppCompatActivity(), ISentenceView, ToolbarManager {
         sentenceRecycler.layoutManager = LinearLayoutManager(this)
         sentenceRecycler.addItemDecoration(DividerItemDecoration(sentenceRecycler.context, DividerItemDecoration.VERTICAL))
         sentenceRecycler.adapter = adapter
-        //pull the SentenceTranslation id from the Intent
-        val sentenceID = intent.getStringExtra(SENTENCE_TOKENIZED_ID_KEY)
-        //send a request to database to pull the appropriate sentence
-        if(sentenceID != null) presenter.fetchSentence(sentenceID)
+        //pull the SentenceTranslation IDs from the Intent
+        val tokenizedSentenceID = intent.getStringExtra(SENTENCE_TOKENIZED_ID_KEY)
+        //send a request to database to pull the appropriate sentences
+        if(tokenizedSentenceID != null) presenter.fetchSentence(tokenizedSentenceID, true)
     }
 
     //***ISentenceView***//
 
-    override fun setSentence(sentence: SentenceTranslation) {
+    override fun setSentenceList(sentence: SentenceTranslation) {
         adapter.sentence = sentence
+        sentenceFullTranslationText.text = sentence.printSimple()
     }
 }

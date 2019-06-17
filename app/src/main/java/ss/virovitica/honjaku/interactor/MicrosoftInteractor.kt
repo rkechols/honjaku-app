@@ -45,27 +45,6 @@ class MicrosoftInteractor @Inject constructor(private val client: MicrosoftClien
         )
     }
 
-    override fun fetchFullTranslation(toTranslate: String, fromLangIndex: Int, destLangIndex: Int, listener: Listener<SentenceTranslation>) {
-        tokenDisposable = CompositeDisposable()
-        tokenDisposable?.add(
-            client.getSentenceTranslation(Languages.spinnerIndexToLangCodeMicrosoft(fromLangIndex),
-                Languages.spinnerIndexToLangCodeMicrosoft(destLangIndex), toTranslate, false)
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribeOn(Schedulers.io())
-                .subscribeWith(object : DisposableObserver<MicrosoftResponse>() {
-                    override fun onNext(response: MicrosoftResponse) {
-                        Log.i("MicrosoftInteractor", "full translation successful")
-                        listener.onSecondarySuccess(MicrosoftResponseMapper.responseToModel(response))
-                    }
-                    override fun onError(e: Throwable) {
-                        Log.e("MicrosoftInteractor", e.toString())
-                        listener.onError()
-                    }
-                    override fun onComplete() {}
-                })
-        )
-    }
-
     override fun unsubscribe() {
         if(tokenDisposable?.isDisposed == false) tokenDisposable?.dispose()
         tokenDisposable = null

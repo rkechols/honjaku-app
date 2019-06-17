@@ -4,5 +4,5 @@ import ss.virovitica.honjaku.model.SentenceTranslation
 import ss.virovitica.honjaku.utility.IView
 
 interface ISentenceView: IView {
-    fun setSentence(sentence: SentenceTranslation)
+    fun setSentenceList(sentence: SentenceTranslation)
 }

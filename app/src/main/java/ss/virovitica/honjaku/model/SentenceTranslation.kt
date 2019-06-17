@@ -2,6 +2,7 @@ package ss.virovitica.honjaku.model
 
 import io.realm.RealmList
 import io.realm.RealmObject
+import java.lang.StringBuilder
 
 open class SentenceTranslation(): RealmObject() {
     val size
@@ -23,4 +24,23 @@ open class SentenceTranslation(): RealmObject() {
     //functions
 
     fun toWordArray(): Array<WordTranslation> = words.toTypedArray()
+
+    fun printSimple(): String {
+        val builder = StringBuilder()
+        for((i, word) in words.withIndex()) {
+            var mostProbable: String? = null
+            var mostProbableVal = 0F
+            for(translation in word.translations) {
+                if(translation.confidence > mostProbableVal) {
+                    mostProbableVal = translation.confidence
+                    mostProbable = translation.displayTarget
+                }
+            }
+            if(mostProbable != null) {
+                builder.append(mostProbable)
+                if(i < words.size - 1) builder.append(", ")
+            }
+        }
+        return builder.toString()
+    }
 }
