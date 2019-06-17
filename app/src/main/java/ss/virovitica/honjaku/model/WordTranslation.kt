@@ -18,7 +18,7 @@ open class WordTranslation(): RealmObject(), Parcelable {
         }
     }
 
-    var id: String? = UUID.randomUUID().toString()
+    var id: String = UUID.randomUUID().toString()
         private set
     var normalizedSource: String? = null
         private set
@@ -77,7 +77,7 @@ open class WordTranslation(): RealmObject(), Parcelable {
     //***Parcelable***//
 
     protected constructor(parcel: Parcel): this() {
-        id = parcel.readString()
+        id = parcel.readString() ?: "NULL"
         normalizedSource = parcel.readString()
         displaySource = parcel.readString()
         parcel.readTypedList(translations, TranslationUnit.CREATOR)

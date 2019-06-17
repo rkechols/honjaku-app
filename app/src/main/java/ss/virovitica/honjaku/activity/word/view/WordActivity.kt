@@ -17,7 +17,7 @@ import javax.inject.Inject
 class WordActivity: AppCompatActivity(), IWordView, ToolbarManager {
     companion object {
         const val WORD_INDEX_KEY = "ss.virovitica.honjaku.activity.word.view.WordActivity.WORD_INDEX_KEY"
-        const val SENTENCE_ID_KEY = "ss.virovitica.honjaku.activity.word.view.WordActivity.SENTENCE_TOKENIZED_ID_KEY"
+        const val SENTENCE_ID_KEY = "ss.virovitica.honjaku.activity.word.view.WordActivity.SENTENCE_ID_KEY"
     }
     //members
     override val ctx: Context

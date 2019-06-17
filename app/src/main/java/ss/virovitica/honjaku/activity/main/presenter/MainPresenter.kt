@@ -5,7 +5,7 @@ import org.jetbrains.anko.toast
 import ss.virovitica.honjaku.R
 import ss.virovitica.honjaku.activity.main.view.IMainView
 import ss.virovitica.honjaku.activity.sentence.view.SentenceActivity
-import ss.virovitica.honjaku.activity.sentence.view.SentenceActivity.Companion.SENTENCE_TOKENIZED_ID_KEY
+import ss.virovitica.honjaku.activity.sentence.view.SentenceActivity.Companion.SENTENCE_ID_KEY
 import ss.virovitica.honjaku.interactor.ITranslationInteractor
 import ss.virovitica.honjaku.model.SentenceTranslation
 import ss.virovitica.honjaku.database.Database.Companion.saveToDatabase
@@ -38,7 +38,7 @@ class MainPresenter @Inject constructor(private val view: IMainView, private val
         saveToDatabase(result)
         tokenizedID = result.id
         if(tokenizedID != ""){ //we did successfully get a sentence
-            view.ctx.startActivity<SentenceActivity>(SENTENCE_TOKENIZED_ID_KEY to tokenizedID)
+            view.ctx.startActivity<SentenceActivity>(SENTENCE_ID_KEY to tokenizedID)
             tokenizedID = ""
         }
     }

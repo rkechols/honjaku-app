@@ -20,11 +20,9 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:name=".activity.sentence.view.SentenceActivity">
-        </activity>
-        <activity android:name=".activity.word.view.WordActivity">
-        </activity>
-        <activity android:name=".activity.save.view.SaveActivity">
-        </activity>
+        <activity android:name=".activity.sentence.view.SentenceActivity"/>
+        <activity android:name=".activity.word.view.WordActivity"/>
+        <activity android:name=".activity.save.view.SaveActivity"/>
+        <activity android:name=".activity.singleWord.view.SingleWordActivity"/>
     </application>
 </manifest>

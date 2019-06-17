@@ -15,6 +15,8 @@
     <string name="clear_text">clear text</string>
     <string name="select_differing_languages">Select differing languages</string>
     <string name="saved_title">Saved Translations</string>
+    <string name="saved_sentences">Saved Sentences</string>
+    <string name="saved_words">Saved Words</string>
     <!-- If languagesArray is changed, please also update ss/virovitica/honjaku/model/Languages.kt -->
     <string-array name="languagesArray">
         <item>English</item>
