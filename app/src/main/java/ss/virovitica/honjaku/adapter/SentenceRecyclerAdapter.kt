@@ -7,7 +7,6 @@ import android.view.View
 import android.view.ViewGroup
 import kotlinx.android.synthetic.main.view_word_summary.view.*
 import org.jetbrains.anko.startActivity
-import org.jetbrains.anko.toast
 import ss.virovitica.honjaku.R
 import ss.virovitica.honjaku.activity.word.view.WordActivity
 import ss.virovitica.honjaku.activity.word.view.WordActivity.Companion.SENTENCE_ID_KEY

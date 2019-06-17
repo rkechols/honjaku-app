@@ -7,25 +7,31 @@ import android.support.v7.widget.DividerItemDecoration
 import android.support.v7.widget.LinearLayoutManager
 import android.support.v7.widget.Toolbar
 import dagger.android.AndroidInjection
+import kotlinx.android.synthetic.main.activity_save.*
 import org.jetbrains.anko.find
 import ss.virovitica.honjaku.R
 import ss.virovitica.honjaku.activity.save.presenter.ISavePresenter
-import ss.virovitica.honjaku.adapter.SentenceRecyclerAdapter
+import ss.virovitica.honjaku.adapter.SaveRecyclerAdapter
 import ss.virovitica.honjaku.utility.ToolbarManager
 import javax.inject.Inject
 
 class SaveActivity: AppCompatActivity(), ISaveView, ToolbarManager {
+    companion object {
+        const val KEY_SAVABLE = "ss.virovitica.honjaku.activity.save.view.SaveActivity.KEY_SAVABLE"
+        const val KEY_SENTENCE_ID = "ss.virovitica.honjaku.activity.save.view.SaveActivity.KEY_SENTENCE_ID"
+        const val KEY_WORD_INDEX = "ss.virovitica.honjaku.activity.save.view.SaveActivity.KEY_WORD_INDEX"
+    }
+
     //members
     override val ctx: Context
         get() = this
     override val toolbar: Toolbar by lazy { find<Toolbar>(R.id.toolbar) }
+    private val adapter = SaveRecyclerAdapter(this)
     private lateinit var presenter: ISavePresenter
-    private lateinit var adapter: SentenceRecyclerAdapter
 
     @Inject
-    internal fun inject(presenterIn: ISavePresenter, adapterIn: SentenceRecyclerAdapter) {
+    internal fun inject(presenterIn: ISavePresenter) {
         presenter = presenterIn
-        adapter = adapterIn
     }
 
     //***AppCompatActivity***//
@@ -35,13 +41,43 @@ class SaveActivity: AppCompatActivity(), ISaveView, ToolbarManager {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_save)
         //set up the toolbar
-        //initSaveToolbar() //what happens if I don't initialize the toolbar?
+        val savable = intent.getBooleanExtra(KEY_SAVABLE, false)
+        if(savable) initAddSavedToolbar()
         enableHomeAsUp { onBackPressed() }
         toolbarTitle = getString(R.string.saved_title)
         //set up the RecyclerView
-        /*sentenceRecycler.layoutManager = LinearLayoutManager(this)
-        sentenceRecycler.addItemDecoration(DividerItemDecoration(sentenceRecycler.context, DividerItemDecoration.VERTICAL))
-        sentenceRecycler.adapter = adapter*/
-        //TODO: load the save translations
+        saveRecycler.layoutManager = LinearLayoutManager(this)
+        saveRecycler.addItemDecoration(DividerItemDecoration(this, DividerItemDecoration.VERTICAL))
+        saveRecycler.adapter = adapter
+        adapter.loadData()
     }
+
+    //***ToolbarManager***//
+
+    override fun addButton() {
+        val sentenceID: String? = intent.getStringExtra(KEY_SENTENCE_ID)
+        val wordIndex = intent.getIntExtra(KEY_WORD_INDEX, -1)
+        try {
+            if (sentenceID == null) throw SentenceException("sentence ID not sent")
+            else {
+                val sentenceToSave = presenter.getSentence(sentenceID)
+                    ?: throw SentenceException("sentence not retrieved through presenter")
+                if (wordIndex == -1) { //trying to save a sentence
+                    presenter.save(sentenceToSave)
+                }
+                else { //trying to save a word
+                    val wordToSave = sentenceToSave.words[wordIndex]
+                        ?: throw SentenceException("word not found in sentence")
+                    presenter.save(wordToSave)
+                }
+                adapter.loadData()
+            }
+        }
+        catch(e: SentenceException) {
+            println(e.toString())
+            super.addButton()
+        }
+    }
+
+    private inner class SentenceException(message: String): Exception(message)
 }

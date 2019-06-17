@@ -17,6 +17,14 @@ fun saveToRealm(sentenceTranslation: SentenceTranslation) {
     realm.close()
 }
 
+fun saveToRealm(wordTranslation: WordTranslation) {
+    val realm = Realm.getDefaultInstance()
+    realm.executeTransaction {
+        it.copyToRealm(wordTranslation)
+    }
+    realm.close()
+}
+
 fun getSentencesFromRealm(): List<SentenceTranslation> {
     val realm = Realm.getDefaultInstance()
     val result = realm.where(SentenceTranslation::class.java).equalTo("isCurrent", false).findAll()

@@ -7,7 +7,9 @@ import android.support.v7.widget.Toolbar
 import dagger.android.AndroidInjection
 import kotlinx.android.synthetic.main.activity_word.*
 import org.jetbrains.anko.find
+import org.jetbrains.anko.startActivity
 import ss.virovitica.honjaku.R
+import ss.virovitica.honjaku.activity.save.view.SaveActivity
 import ss.virovitica.honjaku.activity.word.presenter.IWordPresenter
 import ss.virovitica.honjaku.adapter.WordPagerAdapter
 import ss.virovitica.honjaku.model.WordTranslation
@@ -27,6 +29,7 @@ class WordActivity: AppCompatActivity(), IWordView, ToolbarManager {
     private lateinit var adapter: WordPagerAdapter
     private var startPageIndex = -1
     private var isNew: Boolean = false
+    private lateinit var sentenceID: String
 
     //functions
 
@@ -52,7 +55,10 @@ class WordActivity: AppCompatActivity(), IWordView, ToolbarManager {
         val sentenceID = intent.getStringExtra(SENTENCE_ID_KEY)
         startPageIndex = intent.getIntExtra(WORD_INDEX_KEY, -1)
         isNew = true
-        if(sentenceID != null) presenter.fetchWords(sentenceID)
+        if(sentenceID != null) {
+            presenter.fetchWords(sentenceID)
+            this.sentenceID = sentenceID
+        }
     }
 
     //***IWordView***//
@@ -63,5 +69,12 @@ class WordActivity: AppCompatActivity(), IWordView, ToolbarManager {
             wordPager.currentItem = startPageIndex
             isNew = false
         }
+    }
+
+    //***ToolbarManager***//
+
+    override fun saveButton(savable: Boolean) {
+        startActivity<SaveActivity>(SaveActivity.KEY_SAVABLE to savable,
+            SaveActivity.KEY_SENTENCE_ID to sentenceID, SaveActivity.KEY_WORD_INDEX to wordPager.currentItem)
     }
 }

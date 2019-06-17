@@ -9,7 +9,11 @@ import android.support.v7.widget.Toolbar
 import dagger.android.AndroidInjection
 import kotlinx.android.synthetic.main.activity_sentence.*
 import org.jetbrains.anko.find
+import org.jetbrains.anko.startActivity
 import ss.virovitica.honjaku.R
+import ss.virovitica.honjaku.activity.save.view.SaveActivity
+import ss.virovitica.honjaku.activity.save.view.SaveActivity.Companion.KEY_SAVABLE
+import ss.virovitica.honjaku.activity.save.view.SaveActivity.Companion.KEY_SENTENCE_ID
 import ss.virovitica.honjaku.activity.sentence.presenter.ISentencePresenter
 import ss.virovitica.honjaku.adapter.SentenceRecyclerAdapter
 import ss.virovitica.honjaku.model.SentenceTranslation
@@ -19,11 +23,13 @@ import javax.inject.Inject
 class SentenceActivity: AppCompatActivity(), ISentenceView, ToolbarManager {
     companion object {
         const val SENTENCE_ID_KEY = "ss.virovitica.honjaku.activity.sentence.view.SentenceActivity.SENTENCE_ID_KEY"
+        const val SENTENCE_SAVED_BOOL_KEY = "ss.virovitica.honjaku.activity.sentence.view.SentenceActivity.SENTENCE_SAVED_BOOL_KEY"
     }
     //members
     override val ctx: Context
         get() = this
     override val toolbar: Toolbar by lazy { find<Toolbar>(R.id.toolbar) }
+    override lateinit var currentSentenceID: String
     private lateinit var presenter: ISentencePresenter
     private lateinit var adapter: SentenceRecyclerAdapter
 
@@ -42,9 +48,14 @@ class SentenceActivity: AppCompatActivity(), ISentenceView, ToolbarManager {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_sentence)
         //set up the toolbar
-        initSaveToolbar()
+        val fromSaved = intent.getBooleanExtra(SENTENCE_SAVED_BOOL_KEY, false)
+        toolbarTitle = if(!fromSaved) { //from translation
+            initSaveToolbar()
+            resources.getStringArray(R.array.languagesArray)[presenter.languageIndex]
+        } else { //from saved
+            getString(R.string.saved_sentence)
+        }
         enableHomeAsUp { onBackPressed() }
-        toolbarTitle = resources.getStringArray(R.array.languagesArray)[presenter.languageIndex]
         //set up the RecyclerView
         sentenceRecycler.layoutManager = LinearLayoutManager(this)
         sentenceRecycler.addItemDecoration(DividerItemDecoration(sentenceRecycler.context, DividerItemDecoration.VERTICAL))
@@ -58,7 +69,14 @@ class SentenceActivity: AppCompatActivity(), ISentenceView, ToolbarManager {
     //***ISentenceView***//
 
     override fun setSentenceList(sentence: SentenceTranslation) {
+        currentSentenceID = sentence.id
         adapter.sentence = sentence
         sentenceFullTranslationText.text = sentence.printSimple()
+    }
+
+    //***ToolbarManager***//
+
+    override fun saveButton(savable: Boolean) {
+        startActivity<SaveActivity>(KEY_SAVABLE to savable, KEY_SENTENCE_ID to currentSentenceID)
     }
 }

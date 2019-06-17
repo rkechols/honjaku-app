@@ -43,4 +43,13 @@ open class SentenceTranslation(): RealmObject() {
         }
         return builder.toString()
     }
+
+    fun printOriginal(): String {
+        val builder = StringBuilder()
+        for ((i, word) in words.withIndex()) {
+            builder.append(word.displaySource)
+            if(i < words.size - 1) builder.append(" ")
+        }
+        return builder.toString()
+    }
 }

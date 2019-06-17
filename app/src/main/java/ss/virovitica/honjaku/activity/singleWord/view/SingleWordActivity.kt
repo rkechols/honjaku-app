@@ -39,10 +39,8 @@ class SingleWordActivity: AppCompatActivity(), ISingleWordView, ToolbarManager {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_word)
         //set up the toolbar
-        initSaveToolbar()
         enableHomeAsUp { onBackPressed() }
-        //TODO
-        //toolbarTitle = resources.getStringArray(R.array.languagesArray)[presenter.languageIndex]
+        toolbarTitle = getString(R.string.saved_word)
         //find the word we need
         val wordID = intent.getStringExtra(KEY_WORD_ID)
         if(wordID != null) {

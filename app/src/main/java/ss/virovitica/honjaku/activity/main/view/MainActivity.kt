@@ -18,7 +18,10 @@ import android.widget.TextView
 import android.view.KeyEvent
 import dagger.android.AndroidInjection
 import org.jetbrains.anko.find
+import org.jetbrains.anko.startActivity
 import ss.virovitica.honjaku.activity.main.presenter.IMainPresenter
+import ss.virovitica.honjaku.activity.save.view.SaveActivity
+import ss.virovitica.honjaku.activity.save.view.SaveActivity.Companion.KEY_SAVABLE
 import ss.virovitica.honjaku.utility.ToolbarManager
 import javax.inject.Inject
 
@@ -125,6 +128,11 @@ class MainActivity : AppCompatActivity(), IMainView, ToolbarManager {
             verifyInput() -> sendInput()
             else -> toast(getString(R.string.enter_text_to_translate))
         }
+    }
+
+    //***ToolbarManager***//
+    override fun saveButton(savable: Boolean) {
+        startActivity<SaveActivity>(KEY_SAVABLE to savable)
     }
 
     //***private***//

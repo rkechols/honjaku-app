@@ -12,12 +12,13 @@ import ss.virovitica.honjaku.database.Database
 import ss.virovitica.honjaku.model.SentenceTranslation
 import ss.virovitica.honjaku.model.WordTranslation
 import kotlinx.android.synthetic.main.view_section_header.view.*
+import kotlinx.android.synthetic.main.view_sentence_summary.view.*
 import kotlinx.android.synthetic.main.view_word_summary.view.*
 import ss.virovitica.honjaku.activity.sentence.view.SentenceActivity
+import ss.virovitica.honjaku.activity.sentence.view.SentenceActivity.Companion.SENTENCE_SAVED_BOOL_KEY
 import ss.virovitica.honjaku.activity.singleWord.view.SingleWordActivity
 
-
-class SaveRecyclerAdapter(context: Context): RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+class SaveRecyclerAdapter(private val context: Context): RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     companion object {
         private const val VIEW_TYPE_TEXTVIEW = 0
         private const val VIEW_TYPE_SENTENCE = 1
@@ -25,12 +26,14 @@ class SaveRecyclerAdapter(context: Context): RecyclerView.Adapter<RecyclerView.V
     }
 
     //members
-    private val inflater = LayoutInflater.from(context)
+    private lateinit var inflater: LayoutInflater
     private var savedSentences: List<SentenceTranslation> = ArrayList()
     private var savedWords: List<WordTranslation> = ArrayList()
 
     //constructor
-    init { loadData() }
+    init {
+        loadData()
+    }
 
     //functions
 
@@ -53,6 +56,7 @@ class SaveRecyclerAdapter(context: Context): RecyclerView.Adapter<RecyclerView.V
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, index: Int): RecyclerView.ViewHolder {
+        inflater = LayoutInflater.from(context)
         return if(index == 0 || index == savedSentences.size + 1) { //section title
             val view = inflater.inflate(R.layout.view_section_header, parent, false)
             TextViewHolder(view)
@@ -63,7 +67,6 @@ class SaveRecyclerAdapter(context: Context): RecyclerView.Adapter<RecyclerView.V
             val view = inflater.inflate(R.layout.view_word_summary, parent, false)
             WordViewHolder(view)
         }
-        //WordHolder(LayoutInflater.from(parent.context).inflate(R.layout.view_word_summary, parent, false))
     }
     override fun getItemCount() = 2 + savedSentences.size + savedWords.size
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, index: Int) {
@@ -87,7 +90,7 @@ class SaveRecyclerAdapter(context: Context): RecyclerView.Adapter<RecyclerView.V
 
     internal inner class TextViewHolder(itemView: View): RecyclerView.ViewHolder(itemView) {
         internal fun bind(@StringRes stringID: Int) {
-            itemView.textView.text = itemView.context.getString(stringID)
+            itemView.textView.text = context.getString(stringID)
         }
     }
 
@@ -95,9 +98,11 @@ class SaveRecyclerAdapter(context: Context): RecyclerView.Adapter<RecyclerView.V
         private lateinit var sentence: SentenceTranslation
         internal fun bind(sentenceIn: SentenceTranslation) {
             sentence = sentenceIn
-            //TODO: set views on itemView
+            itemView.originalSentence.text = sentenceIn.printOriginal()
+            itemView.translatedSentence.text = sentenceIn.printSimple()
         }
-        override fun onClick(v: View) = v.context.startActivity<SentenceActivity>(SentenceActivity.SENTENCE_ID_KEY to sentence.id)
+        override fun onClick(v: View) = v.context.startActivity<SentenceActivity>(
+            SentenceActivity.SENTENCE_ID_KEY to sentence.id, SENTENCE_SAVED_BOOL_KEY to true)
     }
 
     internal inner class WordViewHolder(itemView: View): RecyclerView.ViewHolder(itemView), View.OnClickListener {
@@ -107,7 +112,7 @@ class SaveRecyclerAdapter(context: Context): RecyclerView.Adapter<RecyclerView.V
             itemView.headerText.text = word.displaySource
             var summary = word.prettyTranslationSummary()
             if(summary.isEmpty()) {
-                summary = itemView.context.getString(R.string.no_translation)
+                summary = context.getString(R.string.no_translation)
             }
             itemView.summaryText.text = summary
         }
