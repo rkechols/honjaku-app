@@ -14,7 +14,6 @@ import ss.virovitica.honjaku.model.WordTranslation
 import kotlinx.android.synthetic.main.view_section_header.view.*
 import kotlinx.android.synthetic.main.view_sentence_summary.view.*
 import kotlinx.android.synthetic.main.view_word_summary.view.*
-import org.jetbrains.anko.toast
 import ss.virovitica.honjaku.activity.sentence.view.SentenceActivity
 import ss.virovitica.honjaku.activity.sentence.view.SentenceActivity.Companion.SENTENCE_SAVED_BOOL_KEY
 import ss.virovitica.honjaku.activity.singleWord.view.SingleWordActivity
@@ -111,7 +110,7 @@ class SaveRecyclerAdapter(private val context: Context): RecyclerView.Adapter<Re
             itemView.summaryText.text = summary
         }
         override fun onClick(v: View) {
-            v.context.startActivity<SingleWordActivity>(SingleWordActivity.KEY_WORD_ID to word.id) //TODO: nothing shows up when this activity starts
+            v.context.startActivity<SingleWordActivity>(SingleWordActivity.KEY_WORD_ID to word.id)
         }
     }
 }

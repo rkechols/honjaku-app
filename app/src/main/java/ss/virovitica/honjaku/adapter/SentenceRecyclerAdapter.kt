@@ -56,7 +56,8 @@ class SentenceRecyclerAdapter @Inject constructor(): RecyclerView.Adapter<Senten
         }
 
         override fun onClick(view: View) {
-            itemView.context.startActivity<WordActivity>(SENTENCE_ID_KEY to sentenceID, WORD_INDEX_KEY to index, FROM_SAVED_SENTENCE_KEY to fromSavedSentence)
+            itemView.context.startActivity<WordActivity>(SENTENCE_ID_KEY to sentenceID,
+                WORD_INDEX_KEY to index, FROM_SAVED_SENTENCE_KEY to fromSavedSentence)
         }
     }
 }

@@ -9,6 +9,7 @@ import android.support.v7.widget.Toolbar
 import dagger.android.AndroidInjection
 import kotlinx.android.synthetic.main.activity_save.*
 import org.jetbrains.anko.find
+import org.jetbrains.anko.toast
 import ss.virovitica.honjaku.R
 import ss.virovitica.honjaku.activity.save.presenter.ISavePresenter
 import ss.virovitica.honjaku.adapter.SaveRecyclerAdapter
@@ -28,6 +29,8 @@ class SaveActivity: AppCompatActivity(), ISaveView, ToolbarManager {
     override val toolbar: Toolbar by lazy { find<Toolbar>(R.id.toolbar) }
     private val adapter = SaveRecyclerAdapter(this)
     private lateinit var presenter: ISavePresenter
+
+    //functions
 
     @Inject
     internal fun inject(presenterIn: ISavePresenter) {
@@ -78,6 +81,7 @@ class SaveActivity: AppCompatActivity(), ISaveView, ToolbarManager {
                     presenter.save(wordToSave)
                 }
                 adapter.loadData()
+                toast(getString(R.string.item_saved))
             }
         }
         catch(e: SentenceException) {

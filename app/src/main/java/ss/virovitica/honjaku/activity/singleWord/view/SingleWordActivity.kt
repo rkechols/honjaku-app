@@ -46,14 +46,21 @@ class SingleWordActivity: AppCompatActivity(), ISingleWordView, ToolbarManager {
         if(wordID != null) {
             presenter.getWord(wordID)
             //add the word fragment
-            supportFragmentManager.beginTransaction()
-                .add(R.id.frameLayout, WordFragment.newInstance(word)).commit()
+            //supportFragmentManager.beginTransaction().add(R.id.frameLayout, WordFragment.newInstance(word)).commit()
+
+
+
+            val fragment = supportFragmentManager.findFragmentById(R.id.frameLayout)
+            if (fragment == null) {
+                val newFragment = WordFragment.newInstance(word)
+                supportFragmentManager.beginTransaction().add(R.id.frameLayout, newFragment).commit()
+            }
         }
     }
 
     //***ISingleWordView***///
 
-    override fun setWord(word: WordTranslation) { //TODO: use this somewhere: context.startActivity(context.intentFor<PagerActivity>(KEY_CHAPTER_INDEX to bookmark.chapterIndex, KEY_SCROLL_POSITION to bookmark.scrollValue).clearTop())
+    override fun setWord(word: WordTranslation) {
         this.word = word
     }
 }

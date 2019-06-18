@@ -20,6 +20,7 @@
     <string name="saved_words">Saved Words</string>
     <string name="saved_word">Saved Word</string>
     <string name="failed_save">Could not save</string>
+    <string name="item_saved">Item saved</string>
     <!-- If languagesArray is changed, please also update ss/virovitica/honjaku/model/Languages.kt -->
     <string-array name="languagesArray">
         <item>English</item>
