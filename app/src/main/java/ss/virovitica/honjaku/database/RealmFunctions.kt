@@ -8,10 +8,10 @@ fun saveToRealm(sentenceTranslation: SentenceTranslation) {
     val realm = Realm.getDefaultInstance()
     realm.executeTransaction {
         if(sentenceTranslation.isCurrent) {
-            realm.where(SentenceTranslation::class.java).equalTo("isCurrent", true)
-                .findAll().deleteAllFromRealm()
-            realm.where(WordTranslation::class.java).equalTo("isCurrent", true)
-                .findAll().deleteAllFromRealm()
+            val result1 = realm.where(SentenceTranslation::class.java).equalTo("isCurrent", true).findAll()
+                result1.deleteAllFromRealm()
+            val result2 = realm.where(WordTranslation::class.java).equalTo("isCurrent", true).findAll()
+                result2.deleteAllFromRealm()
         }
         it.copyToRealm(sentenceTranslation)
     }

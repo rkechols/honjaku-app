@@ -19,12 +19,6 @@ import ss.virovitica.honjaku.activity.sentence.view.SentenceActivity.Companion.S
 import ss.virovitica.honjaku.activity.singleWord.view.SingleWordActivity
 
 class SaveRecyclerAdapter(private val context: Context): RecyclerView.Adapter<RecyclerView.ViewHolder>() {
-    companion object {
-        private const val VIEW_TYPE_TEXTVIEW = 0
-        private const val VIEW_TYPE_SENTENCE = 1
-        private const val VIEW_TYPE_WORD = 2
-    }
-
     //members
     private lateinit var inflater: LayoutInflater
     private var savedSentences: List<SentenceTranslation> = ArrayList()
@@ -40,21 +34,12 @@ class SaveRecyclerAdapter(private val context: Context): RecyclerView.Adapter<Re
     fun loadData() {
         savedSentences = Database.getSentenceTranslations()
         savedWords = Database.getWordTranslations()
-        notifyDataSetChanged()
+        notifyItemRangeChanged(0, 2 + savedSentences.size + savedWords.size)
     }
 
     //***RecyclerView.Adapter***//
 
-    override fun getItemViewType(index: Int): Int {
-        return if(index == 0 || index == savedSentences.size + 1) { //section title
-            VIEW_TYPE_TEXTVIEW
-        } else if(index <= savedSentences.size) { //sentence
-            VIEW_TYPE_SENTENCE
-        } else { //word
-            VIEW_TYPE_WORD
-        }
-    }
-
+    override fun getItemViewType(index: Int) = index
     override fun onCreateViewHolder(parent: ViewGroup, index: Int): RecyclerView.ViewHolder {
         inflater = LayoutInflater.from(context)
         return if(index == 0 || index == savedSentences.size + 1) { //section title
@@ -81,14 +66,16 @@ class SaveRecyclerAdapter(private val context: Context): RecyclerView.Adapter<Re
             }
         }
         else if(holder is SentenceViewHolder) {
-            holder.bind(savedSentences[index - 1])
+            if(index - 1 in 0 until savedSentences.size)
+                holder.bind(savedSentences[index - 1])
         }
         else if(holder is WordViewHolder) {
-            holder.bind(savedWords[index - (2 + savedSentences.size)])
+            if(index - (2 + savedSentences.size) in 0 until savedWords.size)
+                holder.bind(savedWords[index - (2 + savedSentences.size)])
         }
     }
 
-    //ViewHolder classes
+    //ViewHolder child classes
 
     internal inner class TextViewHolder(itemView: View): RecyclerView.ViewHolder(itemView) {
         internal fun bind(@StringRes stringID: Int) {
