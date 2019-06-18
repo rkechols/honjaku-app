@@ -21,6 +21,9 @@
     <string name="saved_word">Saved Word</string>
     <string name="failed_save">Could not save</string>
     <string name="item_saved">Item saved</string>
+    <string name="please_wait">Please wait</string>
+    <string name="generic_summary_header">%1$s: %2$s</string>
+    <string name="a_to_b">%1$s to %2$s</string>
     <!-- If languagesArray is changed, please also update ss/virovitica/honjaku/model/Languages.kt -->
     <string-array name="languagesArray">
         <item>English</item>

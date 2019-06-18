@@ -32,6 +32,7 @@ class SentenceActivity: AppCompatActivity(), ISentenceView, ToolbarManager {
     override lateinit var currentSentenceID: String
     private lateinit var presenter: ISentencePresenter
     private lateinit var adapter: SentenceRecyclerAdapter
+    private var fromSaved = false
 
     //functions
 
@@ -48,14 +49,7 @@ class SentenceActivity: AppCompatActivity(), ISentenceView, ToolbarManager {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_sentence)
         //set up the toolbar
-        val fromSaved = intent.getBooleanExtra(SENTENCE_SAVED_BOOL_KEY, false)
-        toolbarTitle = if(fromSaved) { //from saved
-            adapter.fromSaved = true
-            getString(R.string.saved_sentence)
-        } else { //from translation
-            initSaveToolbar()
-            resources.getStringArray(R.array.languagesArray)[presenter.languageIndex]
-        }
+        fromSaved = intent.getBooleanExtra(SENTENCE_SAVED_BOOL_KEY, false)
         enableHomeAsUp { onBackPressed() }
         //set up the RecyclerView
         sentenceRecycler.layoutManager = LinearLayoutManager(this)
@@ -72,6 +66,12 @@ class SentenceActivity: AppCompatActivity(), ISentenceView, ToolbarManager {
     override fun setSentenceList(sentence: SentenceTranslation) {
         currentSentenceID = sentence.id
         adapter.sentence = sentence
+        toolbarTitle = getString(R.string.a_to_b, sentence.sourceLanguage, sentence.targetLanguage)
+        if(fromSaved) { //from saved
+            adapter.fromSaved = true
+            getString(R.string.saved_sentence)
+        }
+        else initSaveToolbar() //from translation
         sentenceFullTranslationText.text = sentence.printSimple()
     }
 

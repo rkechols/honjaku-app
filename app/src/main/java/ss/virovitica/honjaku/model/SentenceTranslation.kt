@@ -20,6 +20,20 @@ open class SentenceTranslation(): RealmObject() {
     lateinit var id: String
         private set
     var isCurrent: Boolean = false
+    var sourceLanguage = ""
+        set(value) {
+            field = value
+            for(word in words) {
+                word.sourceLanguage = value
+            }
+        }
+    var targetLanguage= ""
+        set(value) {
+            field = value
+            for(word in words) {
+                word.targetLanguage = value
+            }
+        }
 
     //constructor
     constructor(idIn: String): this() {
@@ -50,7 +64,7 @@ open class SentenceTranslation(): RealmObject() {
     }
 
     fun printOriginal(): String {
-        val builder = StringBuilder()
+        val builder = StringBuilder("$sourceLanguage: ")
         for ((i, word) in words.withIndex()) {
             builder.append(word.displaySource)
             if(i < words.size - 1) builder.append(" ")

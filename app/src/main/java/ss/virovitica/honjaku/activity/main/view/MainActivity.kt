@@ -32,6 +32,7 @@ class MainActivity : AppCompatActivity(), IMainView, ToolbarManager {
     override val toolbar: Toolbar by lazy { find<Toolbar>(R.id.toolbar) }
     private lateinit var presenter: IMainPresenter
     private var inputTextString = ""
+    private var loading = false
 
     //functions
 
@@ -76,6 +77,7 @@ class MainActivity : AppCompatActivity(), IMainView, ToolbarManager {
                 updateLangPreference()
             }
         }
+        if(presenter.toEnglish == 1) swapLanguages()
         //set up the button for swap languages
         swapLanguagesButton.setOnClickListener { swapLanguages() }
         //set up listener for input EditText
@@ -115,11 +117,13 @@ class MainActivity : AppCompatActivity(), IMainView, ToolbarManager {
         outputLanguageSpinner.isEnabled = false
         val inputNotEnglish = (inputLanguageSpinner.selectedItemPosition != 0)
         if(inputNotEnglish){
+            presenter.toEnglish = 0
             outputLanguageSpinner.setSelection(inputLanguageSpinner.selectedItemPosition)
             inputLanguageSpinner.setSelection(0)
             outputLanguageSpinner.isEnabled = true
         }
         else {
+            presenter.toEnglish = 1
             inputLanguageSpinner.setSelection(outputLanguageSpinner.selectedItemPosition)
             outputLanguageSpinner.setSelection(0)
             inputLanguageSpinner.isEnabled = true
@@ -127,15 +131,19 @@ class MainActivity : AppCompatActivity(), IMainView, ToolbarManager {
     }
 
     override fun attemptSend() {
-        when {
-            inputLanguageSpinner.selectedItemPosition == outputLanguageSpinner.selectedItemPosition ->
-                toast(getString(R.string.select_differing_languages))
-            verifyInput() -> sendInput()
-            else -> toast(getString(R.string.enter_text_to_translate))
-        }
+        if (inputLanguageSpinner.selectedItemPosition == outputLanguageSpinner.selectedItemPosition) toast(getString(R.string.select_differing_languages))
+        else if (!verifyInput()) toast(getString(R.string.enter_text_to_translate))
+        else if (loading) toast(getString(R.string.please_wait))
+        else sendInput()
+    }
+
+    override fun onFinishedSend() {
+        loading = false
+        translateButton.isEnabled = true
     }
 
     //***ToolbarManager***//
+
     override fun saveButton(savable: Boolean) {
         startActivity<SaveActivity>(KEY_SAVABLE to savable)
     }
@@ -147,6 +155,8 @@ class MainActivity : AppCompatActivity(), IMainView, ToolbarManager {
     }
 
     private fun sendInput() {
+        translateButton.isEnabled = false
+        loading = true
         presenter.fetchTranslation(inputTextString, inputLanguageSpinner.selectedItemPosition, outputLanguageSpinner.selectedItemPosition)
     }
 

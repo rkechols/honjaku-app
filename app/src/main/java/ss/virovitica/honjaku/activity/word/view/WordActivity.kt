@@ -12,6 +12,7 @@ import ss.virovitica.honjaku.R
 import ss.virovitica.honjaku.activity.save.view.SaveActivity
 import ss.virovitica.honjaku.activity.word.presenter.IWordPresenter
 import ss.virovitica.honjaku.adapter.WordPagerAdapter
+import ss.virovitica.honjaku.model.SentenceTranslation
 import ss.virovitica.honjaku.model.WordTranslation
 import ss.virovitica.honjaku.utility.ToolbarManager
 import javax.inject.Inject
@@ -50,8 +51,7 @@ class WordActivity: AppCompatActivity(), IWordView, ToolbarManager {
         //set up the toolbar
         if(!fromSavedSentence) initSaveToolbar()
         enableHomeAsUp { onBackPressed() }
-        toolbarTitle = if(fromSavedSentence) getString(R.string.saved_sentence)
-                        else resources.getStringArray(R.array.languagesArray)[presenter.languageIndex]
+        if(fromSavedSentence) toolbarTitle = getString(R.string.saved_sentence)
         //set up the pager adapter
         adapter = WordPagerAdapter(supportFragmentManager)
         wordPager.adapter = adapter
@@ -67,8 +67,9 @@ class WordActivity: AppCompatActivity(), IWordView, ToolbarManager {
 
     //***IWordView***//
 
-    override fun setWords(words: Array<WordTranslation>) {
-        adapter.words = words
+    override fun setWords(sentence: SentenceTranslation) {
+        adapter.words = sentence.toWordArray()
+        toolbarTitle = sentence.sourceLanguage //TODO
         if (isNew) { //if the article was newly created from a click in the MainActivity, select the article clicked
             wordPager.currentItem = startPageIndex
             isNew = false

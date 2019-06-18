@@ -49,9 +49,7 @@ class SaveRecyclerAdapter(private val context: Context): RecyclerView.Adapter<Re
             val view = inflater.inflate(R.layout.view_sentence_summary, parent, false)
             SentenceViewHolder(view)
         } else { //word
-            val view = inflater.inflate(R.layout.view_word_summary, parent, false)
-            //view.headerText.textSize = context.resources.getDimension(R.dimen.normal_text)
-            //view.summaryText.textSize = context.resources.getDimension(R.dimen.small_text) //TODO
+            val view = inflater.inflate(R.layout.view_saved_word_summary, parent, false)
             WordViewHolder(view)
         }
     }
@@ -102,12 +100,12 @@ class SaveRecyclerAdapter(private val context: Context): RecyclerView.Adapter<Re
         private lateinit var word: WordTranslation
         internal fun bind(wordIn: WordTranslation) {
             word = wordIn
-            itemView.headerText.text = word.displaySource
+            itemView.headerText.text = context.getString(R.string.generic_summary_header, word.sourceLanguage, word.displaySource)
             var summary = word.prettyTranslationSummary()
             if(summary.isEmpty()) {
                 summary = context.getString(R.string.no_translation)
             }
-            itemView.summaryText.text = summary
+            itemView.summaryText.text = itemView.context.getString(R.string.generic_summary_header, word.targetLanguage, summary)
         }
         override fun onClick(v: View) {
             v.context.startActivity<SingleWordActivity>(SingleWordActivity.KEY_WORD_ID to word.id)

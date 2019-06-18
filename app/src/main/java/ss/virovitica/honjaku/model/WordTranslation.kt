@@ -36,6 +36,8 @@ open class WordTranslation(): RealmObject(), Parcelable {
         }
     var isCurrent: Boolean = false
     var inSentence: Boolean = true
+    var sourceLanguage = "NULL"
+    var targetLanguage = "NULL"
 
     //constructor
     constructor(responseUnit: ResponseUnit): this() {
@@ -59,11 +61,11 @@ open class WordTranslation(): RealmObject(), Parcelable {
     }
 
     fun prettyTranslationDetail(): String {
-        val builder = StringBuilder()
+        val builder = StringBuilder("$targetLanguage:\n\n")
         translations.forEachIndexed { i, translationUnit ->
             builder.append(i + 1)
             builder.append(". ")
-            if(translationUnit.prefixWord != "") {
+            if(translationUnit.prefixWord != null && translationUnit.prefixWord != "") {
                 builder.append('[')
                 builder.append(translationUnit.prefixWord)
                 builder.append("] ")
@@ -90,6 +92,8 @@ open class WordTranslation(): RealmObject(), Parcelable {
         displaySource = parcel.readString()
         parcel.readTypedList(translations, TranslationUnit.CREATOR)
         isCurrent = (parcel.readInt() != 0)
+        sourceLanguage = parcel.readString() ?: "NULL"
+        targetLanguage = parcel.readString() ?: "NULL"
     }
     override fun describeContents() = 0
     override fun writeToParcel(dest: Parcel, flags: Int) {
@@ -98,5 +102,7 @@ open class WordTranslation(): RealmObject(), Parcelable {
         dest.writeString(displaySource)
         dest.writeTypedList(translations)
         dest.writeInt(if(isCurrent) 1 else 0)
+        dest.writeString(sourceLanguage)
+        dest.writeString(targetLanguage)
     }
 }

@@ -16,6 +16,6 @@ class WordPresenter @Inject constructor(private val view: IWordView): IWordPrese
 
     override fun fetchWords(sentenceID: String) {
         val sentence = getSentenceByID(sentenceID)
-        if(sentence != null) view.setWords(sentence.toWordArray())
+        if(sentence != null) view.setWords(sentence)
     }
 }

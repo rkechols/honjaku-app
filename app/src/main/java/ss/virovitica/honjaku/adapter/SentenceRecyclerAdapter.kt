@@ -54,7 +54,7 @@ class SentenceRecyclerAdapter @Inject constructor(): RecyclerView.Adapter<Senten
             fromSavedSentence = fromSaved
             context = itemView.context
             id = wordTranslation.id
-            itemView.headerText.text = context.getString(R.string.numbered_text_holder, indexIn+1, wordTranslation.displaySource)
+            itemView.headerText.text = itemView.context.getString(R.string.numbered_text_holder, indexIn+1, wordTranslation.displaySource)
             var summary = wordTranslation.prettyTranslationSummary()
             if(summary.isEmpty()) {
                 summary = context.getString(R.string.no_translation)

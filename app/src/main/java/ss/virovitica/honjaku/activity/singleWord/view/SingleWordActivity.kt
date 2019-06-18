@@ -40,7 +40,6 @@ class SingleWordActivity: AppCompatActivity(), ISingleWordView, ToolbarManager {
         setContentView(R.layout.activity_single_word)
         //set up the toolbar
         enableHomeAsUp { onBackPressed() }
-        toolbarTitle = getString(R.string.saved_word)
         //find the word we need
         val wordID = intent.getStringExtra(KEY_WORD_ID)
         if(wordID != null) {
@@ -58,5 +57,6 @@ class SingleWordActivity: AppCompatActivity(), ISingleWordView, ToolbarManager {
 
     override fun setWord(word: WordTranslation) {
         this.word = word
+        toolbarTitle = word.sourceLanguage
     }
 }
