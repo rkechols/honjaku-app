@@ -22,6 +22,7 @@ class WordActivity: AppCompatActivity(), IWordView, ToolbarManager {
         const val SENTENCE_ID_KEY = "ss.virovitica.honjaku.activity.word.view.WordActivity.SENTENCE_ID_KEY"
         const val FROM_SAVED_SENTENCE_KEY = "ss.virovitica.honjaku.activity.word.view.WordActivity.FROM_SAVED_SENTENCE_KEY"
     }
+
     //members
     override val ctx: Context
         get() = this

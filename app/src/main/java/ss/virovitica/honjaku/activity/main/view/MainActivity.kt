@@ -103,6 +103,11 @@ class MainActivity : AppCompatActivity(), IMainView, ToolbarManager {
         translateButton.setOnClickListener { attemptSend() }
     }
 
+    override fun onDestroy() {
+        presenter.finish()
+        super.onDestroy()
+    }
+
     //***IMainView***//
 
     override fun swapLanguages() {

@@ -1,4 +1,4 @@
-package ss.virovitica.honjaku.di
+package ss.virovitica.honjaku.activity.main.di
 
 import dagger.Module
 import dagger.Provides
@@ -6,6 +6,7 @@ import ss.virovitica.honjaku.activity.main.presenter.IMainPresenter
 import ss.virovitica.honjaku.activity.main.presenter.MainPresenter
 import ss.virovitica.honjaku.activity.main.view.IMainView
 import ss.virovitica.honjaku.activity.main.view.MainActivity
+import ss.virovitica.honjaku.di.PerActivity
 
 @Module
 class MainModule {

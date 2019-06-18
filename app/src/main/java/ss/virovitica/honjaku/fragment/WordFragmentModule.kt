@@ -1,4 +1,4 @@
-package ss.virovitica.honjaku.di
+package ss.virovitica.honjaku.fragment
 
 import dagger.Module
 

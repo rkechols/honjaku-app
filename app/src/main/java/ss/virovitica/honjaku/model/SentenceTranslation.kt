@@ -5,6 +5,12 @@ import io.realm.RealmObject
 import java.lang.StringBuilder
 
 open class SentenceTranslation(): RealmObject() {
+    companion object {
+        const val FIELD_IS_CURRENT = "isCurrent"
+        const val FIELD_ID = "id"
+    }
+
+    //members
     val size
         get() = words.size
     operator fun get(index: Int) = words[index]

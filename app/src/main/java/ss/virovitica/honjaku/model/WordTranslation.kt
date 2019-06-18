@@ -16,8 +16,13 @@ open class WordTranslation(): RealmObject(), Parcelable {
             override fun createFromParcel(parcel: Parcel): WordTranslation = WordTranslation(parcel)
             override fun newArray(size: Int): Array<WordTranslation?> = arrayOfNulls(size)
         }
+
+        const val FIELD_IS_CURRENT = "isCurrent"
+        const val FIELD_IN_SENTENCE = "inSentence"
+        const val FIELD_ID = "id"
     }
 
+    //members
     var id: String = UUID.randomUUID().toString()
         private set
     var normalizedSource: String? = null
@@ -32,6 +37,7 @@ open class WordTranslation(): RealmObject(), Parcelable {
     var isCurrent: Boolean = false
     var inSentence: Boolean = true
 
+    //constructor
     constructor(responseUnit: ResponseUnit): this() {
         normalizedSource = responseUnit.normalizedSource
         displaySource = responseUnit.displaySource

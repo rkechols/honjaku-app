@@ -6,13 +6,15 @@ import org.jetbrains.anko.toast
 import ss.virovitica.honjaku.R
 
 interface ToolbarManager {
+    //members
     val toolbar: Toolbar
-
     var toolbarTitle: String
         get() = toolbar.title.toString()
         set(value){
             toolbar.title = value
         }
+
+    //functions
 
     fun initSaveToolbar(){
         toolbar.inflateMenu(R.menu.menu_save)

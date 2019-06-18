@@ -23,7 +23,10 @@ class WordFragment: Fragment() {
         }
     }
 
+    //members
     private lateinit var word: WordTranslation
+
+    //functions
 
     override fun onCreate(savedInstanceState: Bundle?) {
         AndroidSupportInjection.inject(this)

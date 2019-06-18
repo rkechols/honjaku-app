@@ -30,6 +30,10 @@ class MainPresenter @Inject constructor(private val view: IMainView, private val
         translationInteractor.fetchTokenTranslation(toTranslate, fromLangIndex, destLangIndex, this)
     }
 
+    override fun finish() {
+        translationInteractor.unsubscribe()
+    }
+
     //***Listener***//
 
     override fun onSuccess(result: SentenceTranslation) {

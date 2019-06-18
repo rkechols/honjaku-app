@@ -3,6 +3,11 @@ package ss.virovitica.honjaku.di
 import dagger.Module
 import dagger.Provides
 import ss.virovitica.honjaku.HonjakuApp
+import ss.virovitica.honjaku.activity.main.di.MainModule
+import ss.virovitica.honjaku.activity.save.di.SaveModule
+import ss.virovitica.honjaku.activity.sentence.di.SentenceModule
+import ss.virovitica.honjaku.activity.singleWord.di.SingleWordModule
+import ss.virovitica.honjaku.activity.word.di.WordModule
 import ss.virovitica.honjaku.interactor.*
 import javax.inject.Singleton
 
@@ -20,7 +25,6 @@ class AppModule(private val app: HonjakuApp) {
     internal fun provideSaveModule(): SaveModule = SaveModule()
     @Provides @Singleton
     internal fun provideSingleWordModule(): SingleWordModule = SingleWordModule()
-    //TODO: add other activity/fragment modules
     @Provides @Singleton
     fun provideInteractor(interactor: MicrosoftInteractor): ITranslationInteractor = interactor
 }

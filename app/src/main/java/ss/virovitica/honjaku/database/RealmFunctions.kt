@@ -8,9 +8,9 @@ fun saveToRealm(sentenceTranslation: SentenceTranslation) {
     val realm = Realm.getDefaultInstance()
     realm.executeTransaction {
         if(sentenceTranslation.isCurrent) {
-            val result1 = realm.where(SentenceTranslation::class.java).equalTo("isCurrent", true).findAll()
+            val result1 = realm.where(SentenceTranslation::class.java).equalTo(SentenceTranslation.FIELD_IS_CURRENT, true).findAll()
                 result1.deleteAllFromRealm()
-            val result2 = realm.where(WordTranslation::class.java).equalTo("isCurrent", true).findAll()
+            val result2 = realm.where(WordTranslation::class.java).equalTo(WordTranslation.FIELD_IS_CURRENT, true).findAll()
                 result2.deleteAllFromRealm()
         }
         it.copyToRealm(sentenceTranslation)
@@ -28,7 +28,7 @@ fun saveToRealm(wordTranslation: WordTranslation) {
 
 fun getSentencesFromRealm(): List<SentenceTranslation> {
     val realm = Realm.getDefaultInstance()
-    val result = realm.where(SentenceTranslation::class.java).equalTo("isCurrent", false).findAll()
+    val result = realm.where(SentenceTranslation::class.java).equalTo(SentenceTranslation.FIELD_IS_CURRENT, false).findAll()
     val toReturn = realm.copyFromRealm(result)
     realm.close()
     return toReturn
@@ -36,7 +36,7 @@ fun getSentencesFromRealm(): List<SentenceTranslation> {
 
 fun getSentenceByIDFromRealm(id: String): SentenceTranslation? {
     val realm = Realm.getDefaultInstance()
-    val result = realm.where(SentenceTranslation::class.java).equalTo("id", id).findFirst()
+    val result = realm.where(SentenceTranslation::class.java).equalTo(SentenceTranslation.FIELD_ID, id).findFirst()
     //result is null...?
     val toReturn = if(result != null) realm.copyFromRealm(result) else null
     realm.close()
@@ -46,7 +46,7 @@ fun getSentenceByIDFromRealm(id: String): SentenceTranslation? {
 fun getWordsFromRealm(): List<WordTranslation> {
     val realm = Realm.getDefaultInstance()
     val result = realm.where(WordTranslation::class.java)
-        .equalTo("isCurrent", false).equalTo("inSentence", false).findAll()
+        .equalTo(WordTranslation.FIELD_IS_CURRENT, false).equalTo(WordTranslation.FIELD_IN_SENTENCE, false).findAll()
     val toReturn = realm.copyFromRealm(result)
     realm.close()
     return toReturn
@@ -54,7 +54,7 @@ fun getWordsFromRealm(): List<WordTranslation> {
 
 fun getWordByIDFromRealm(id: String): WordTranslation? {
     val realm = Realm.getDefaultInstance()
-    val result = realm.where(WordTranslation::class.java).equalTo("id", id).findFirst()
+    val result = realm.where(WordTranslation::class.java).equalTo(WordTranslation.FIELD_ID, id).findFirst()
     val toReturn = if(result != null) realm.copyFromRealm(result) else null
     realm.close()
     return toReturn

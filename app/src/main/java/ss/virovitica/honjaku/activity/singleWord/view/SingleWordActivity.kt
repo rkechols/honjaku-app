@@ -46,10 +46,6 @@ class SingleWordActivity: AppCompatActivity(), ISingleWordView, ToolbarManager {
         if(wordID != null) {
             presenter.getWord(wordID)
             //add the word fragment
-            //supportFragmentManager.beginTransaction().add(R.id.frameLayout, WordFragment.newInstance(word)).commit()
-
-
-
             val fragment = supportFragmentManager.findFragmentById(R.id.frameLayout)
             if (fragment == null) {
                 val newFragment = WordFragment.newInstance(word)
