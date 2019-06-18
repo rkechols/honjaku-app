@@ -14,6 +14,7 @@ import ss.virovitica.honjaku.model.WordTranslation
 import kotlinx.android.synthetic.main.view_section_header.view.*
 import kotlinx.android.synthetic.main.view_sentence_summary.view.*
 import kotlinx.android.synthetic.main.view_word_summary.view.*
+import org.jetbrains.anko.toast
 import ss.virovitica.honjaku.activity.sentence.view.SentenceActivity
 import ss.virovitica.honjaku.activity.sentence.view.SentenceActivity.Companion.SENTENCE_SAVED_BOOL_KEY
 import ss.virovitica.honjaku.activity.singleWord.view.SingleWordActivity
@@ -84,17 +85,22 @@ class SaveRecyclerAdapter(private val context: Context): RecyclerView.Adapter<Re
     }
 
     internal inner class SentenceViewHolder(itemView: View): RecyclerView.ViewHolder(itemView), View.OnClickListener {
+        init { itemView.setOnClickListener(this) }
         private lateinit var sentence: SentenceTranslation
         internal fun bind(sentenceIn: SentenceTranslation) {
             sentence = sentenceIn
             itemView.originalSentence.text = sentenceIn.printOriginal()
             itemView.translatedSentence.text = sentenceIn.printSimple()
         }
-        override fun onClick(v: View) = v.context.startActivity<SentenceActivity>(
-            SentenceActivity.SENTENCE_ID_KEY to sentence.id, SENTENCE_SAVED_BOOL_KEY to true)
+        override fun onClick(v: View) {
+            context.toast("CLICK ON SENTENCE")
+            v.context.startActivity<SentenceActivity>(
+                SentenceActivity.SENTENCE_ID_KEY to sentence.id, SENTENCE_SAVED_BOOL_KEY to true)
+        }
     }
 
     internal inner class WordViewHolder(itemView: View): RecyclerView.ViewHolder(itemView), View.OnClickListener {
+        init { itemView.setOnClickListener(this) }
         private lateinit var word: WordTranslation
         internal fun bind(wordIn: WordTranslation) {
             word = wordIn
@@ -105,6 +111,9 @@ class SaveRecyclerAdapter(private val context: Context): RecyclerView.Adapter<Re
             }
             itemView.summaryText.text = summary
         }
-        override fun onClick(v: View) = v.context.startActivity<SingleWordActivity>(SingleWordActivity.KEY_WORD_ID to word.id)
+        override fun onClick(v: View) {
+            context.toast("CLICK ON WORD")
+            v.context.startActivity<SingleWordActivity>(SingleWordActivity.KEY_WORD_ID to word.id)
+        }
     }
 }
