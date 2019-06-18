@@ -49,11 +49,12 @@ class SentenceActivity: AppCompatActivity(), ISentenceView, ToolbarManager {
         setContentView(R.layout.activity_sentence)
         //set up the toolbar
         val fromSaved = intent.getBooleanExtra(SENTENCE_SAVED_BOOL_KEY, false)
-        toolbarTitle = if(!fromSaved) { //from translation
+        toolbarTitle = if(fromSaved) { //from saved
+            adapter.fromSaved = true
+            getString(R.string.saved_sentence)
+        } else { //from translation
             initSaveToolbar()
             resources.getStringArray(R.array.languagesArray)[presenter.languageIndex]
-        } else { //from saved
-            getString(R.string.saved_sentence)
         }
         enableHomeAsUp { onBackPressed() }
         //set up the RecyclerView

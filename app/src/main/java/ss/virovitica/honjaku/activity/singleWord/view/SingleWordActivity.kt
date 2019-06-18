@@ -37,7 +37,7 @@ class SingleWordActivity: AppCompatActivity(), ISingleWordView, ToolbarManager {
     override fun onCreate(savedInstanceState: Bundle?) {
         AndroidInjection.inject(this)
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_word)
+        setContentView(R.layout.activity_single_word)
         //set up the toolbar
         enableHomeAsUp { onBackPressed() }
         toolbarTitle = getString(R.string.saved_word)
@@ -53,7 +53,7 @@ class SingleWordActivity: AppCompatActivity(), ISingleWordView, ToolbarManager {
 
     //***ISingleWordView***///
 
-    override fun setWord(word: WordTranslation) {
+    override fun setWord(word: WordTranslation) { //TODO: use this somewhere: context.startActivity(context.intentFor<PagerActivity>(KEY_CHAPTER_INDEX to bookmark.chapterIndex, KEY_SCROLL_POSITION to bookmark.scrollValue).clearTop())
         this.word = word
     }
 }

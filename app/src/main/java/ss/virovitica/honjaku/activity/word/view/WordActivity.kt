@@ -20,6 +20,7 @@ class WordActivity: AppCompatActivity(), IWordView, ToolbarManager {
     companion object {
         const val WORD_INDEX_KEY = "ss.virovitica.honjaku.activity.word.view.WordActivity.WORD_INDEX_KEY"
         const val SENTENCE_ID_KEY = "ss.virovitica.honjaku.activity.word.view.WordActivity.SENTENCE_ID_KEY"
+        const val FROM_SAVED_SENTENCE_KEY = "ss.virovitica.honjaku.activity.word.view.WordActivity.FROM_SAVED_SENTENCE_KEY"
     }
     //members
     override val ctx: Context
@@ -44,10 +45,12 @@ class WordActivity: AppCompatActivity(), IWordView, ToolbarManager {
         AndroidInjection.inject(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_word)
+        val fromSavedSentence = intent.getBooleanExtra(FROM_SAVED_SENTENCE_KEY, false)
         //set up the toolbar
-        initSaveToolbar()
+        if(!fromSavedSentence) initSaveToolbar()
         enableHomeAsUp { onBackPressed() }
-        toolbarTitle = resources.getStringArray(R.array.languagesArray)[presenter.languageIndex]
+        toolbarTitle = if(fromSavedSentence) getString(R.string.saved_sentence)
+                        else resources.getStringArray(R.array.languagesArray)[presenter.languageIndex]
         //set up the pager adapter
         adapter = WordPagerAdapter(supportFragmentManager)
         wordPager.adapter = adapter

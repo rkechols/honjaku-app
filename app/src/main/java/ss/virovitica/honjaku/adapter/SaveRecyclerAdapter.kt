@@ -93,7 +93,6 @@ class SaveRecyclerAdapter(private val context: Context): RecyclerView.Adapter<Re
             itemView.translatedSentence.text = sentenceIn.printSimple()
         }
         override fun onClick(v: View) {
-            context.toast("CLICK ON SENTENCE")
             v.context.startActivity<SentenceActivity>(
                 SentenceActivity.SENTENCE_ID_KEY to sentence.id, SENTENCE_SAVED_BOOL_KEY to true)
         }
@@ -112,8 +111,7 @@ class SaveRecyclerAdapter(private val context: Context): RecyclerView.Adapter<Re
             itemView.summaryText.text = summary
         }
         override fun onClick(v: View) {
-            context.toast("CLICK ON WORD")
-            v.context.startActivity<SingleWordActivity>(SingleWordActivity.KEY_WORD_ID to word.id)
+            v.context.startActivity<SingleWordActivity>(SingleWordActivity.KEY_WORD_ID to word.id) //TODO: nothing shows up when this activity starts
         }
     }
 }
