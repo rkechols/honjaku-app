@@ -27,7 +27,7 @@ class SaveActivity: AppCompatActivity(), ISaveView, ToolbarManager {
     override val ctx: Context
         get() = this
     override val toolbar: Toolbar by lazy { find<Toolbar>(R.id.toolbar) }
-    private val adapter = SaveRecyclerAdapter(this)
+    private lateinit var adapter: SaveRecyclerAdapter
     private lateinit var presenter: ISavePresenter
 
     //functions
@@ -35,6 +35,7 @@ class SaveActivity: AppCompatActivity(), ISaveView, ToolbarManager {
     @Inject
     internal fun inject(presenterIn: ISavePresenter) {
         presenter = presenterIn
+        adapter = SaveRecyclerAdapter(this, presenter, layoutInflater)
     }
 
     //***AppCompatActivity***//
@@ -52,7 +53,14 @@ class SaveActivity: AppCompatActivity(), ISaveView, ToolbarManager {
         saveRecycler.layoutManager = LinearLayoutManager(this)
         saveRecycler.addItemDecoration(DividerItemDecoration(this, DividerItemDecoration.VERTICAL))
         saveRecycler.adapter = adapter
-        adapter.loadData()
+        adapter.loadData(presenter.getAdapterWrappers())
+    }
+
+    //***ISaveView***//
+
+    override fun deleteSuccessful() {
+        adapter.loadData(presenter.getAdapterWrappers())
+        toast(getString(R.string.translation_deleted))
     }
 
     //***ToolbarManager***//
@@ -80,8 +88,8 @@ class SaveActivity: AppCompatActivity(), ISaveView, ToolbarManager {
                     wordToSave.inSentence = false
                     presenter.save(wordToSave)
                 }
-                adapter.loadData()
-                toast(getString(R.string.item_saved))
+                adapter.loadData(presenter.getAdapterWrappers())
+                toast(getString(R.string.translation_saved))
             }
         }
         catch(e: SentenceException) {

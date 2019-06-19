@@ -59,3 +59,21 @@ fun getWordByIDFromRealm(id: String): WordTranslation? {
     realm.close()
     return toReturn
 }
+
+fun deleteSentenceFromRealm(id: String) {
+    val realm = Realm.getDefaultInstance()
+    realm.executeTransaction {
+        it.where(SentenceTranslation::class.java).equalTo(SentenceTranslation.FIELD_ID, id)
+            .equalTo(SentenceTranslation.FIELD_IS_CURRENT, false).findAll().deleteAllFromRealm()
+    }
+    realm.close()
+}
+
+fun deleteWordFromRealm(id: String) {
+    val realm = Realm.getDefaultInstance()
+    realm.executeTransaction {
+        it.where(WordTranslation::class.java).equalTo(WordTranslation.FIELD_ID, id)
+            .equalTo(WordTranslation.FIELD_IS_CURRENT, false).findAll().deleteAllFromRealm()
+    }
+    realm.close()
+}

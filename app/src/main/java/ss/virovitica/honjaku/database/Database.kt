@@ -11,5 +11,7 @@ class Database {
         fun getSentenceByID(id: String) = getSentenceByIDFromRealm(id)
         fun getWordTranslations() = getWordsFromRealm()
         fun getWordByID(id: String) = getWordByIDFromRealm(id)
+        fun deleteSentence(id: String) = deleteSentenceFromRealm(id)
+        fun deleteWord(id: String) = deleteWordFromRealm(id)
     }
 }

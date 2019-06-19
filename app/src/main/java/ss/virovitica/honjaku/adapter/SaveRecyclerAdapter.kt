@@ -1,93 +1,88 @@
 package ss.virovitica.honjaku.adapter
 
 import android.content.Context
-import android.support.annotation.StringRes
+import android.support.annotation.LayoutRes
 import android.support.v7.widget.RecyclerView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import org.jetbrains.anko.startActivity
 import ss.virovitica.honjaku.R
-import ss.virovitica.honjaku.database.Database
 import ss.virovitica.honjaku.model.SentenceTranslation
 import ss.virovitica.honjaku.model.WordTranslation
 import kotlinx.android.synthetic.main.view_section_header.view.*
 import kotlinx.android.synthetic.main.view_sentence_summary.view.*
-import kotlinx.android.synthetic.main.view_word_summary.view.*
+import kotlinx.android.synthetic.main.view_sentence_summary.view.deleteButton
+import kotlinx.android.synthetic.main.view_word_summary.view.headerText
+import kotlinx.android.synthetic.main.view_word_summary.view.summaryText
+import ss.virovitica.honjaku.activity.save.presenter.ISavePresenter
 import ss.virovitica.honjaku.activity.sentence.view.SentenceActivity
 import ss.virovitica.honjaku.activity.sentence.view.SentenceActivity.Companion.SENTENCE_SAVED_BOOL_KEY
 import ss.virovitica.honjaku.activity.singleWord.view.SingleWordActivity
 
-class SaveRecyclerAdapter(private val context: Context): RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+class SaveRecyclerAdapter(private val context: Context, private val presenter: ISavePresenter,
+                          private val inflater: LayoutInflater): RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     //members
-    private lateinit var inflater: LayoutInflater
-    private var savedSentences: List<SentenceTranslation> = ArrayList()
-    private var savedWords: List<WordTranslation> = ArrayList()
-
-    //constructor
-    init {
-        loadData()
-    }
+    private var wrapperList: ArrayList<AdapterWrapper> = ArrayList()
 
     //functions
 
-    fun loadData() {
-        savedSentences = Database.getSentenceTranslations()
-        savedWords = Database.getWordTranslations()
-        notifyItemRangeChanged(0, 2 + savedSentences.size + savedWords.size)
+    fun loadData(list : List<AdapterWrapper>) {
+        wrapperList.clear()
+        wrapperList.addAll(list)
+        notifyDataSetChanged()
     }
 
     //***RecyclerView.Adapter***//
 
-    override fun getItemViewType(index: Int) = index
-    override fun onCreateViewHolder(parent: ViewGroup, index: Int): RecyclerView.ViewHolder {
-        inflater = LayoutInflater.from(context)
-        return if(index == 0 || index == savedSentences.size + 1) { //section title
-            val view = inflater.inflate(R.layout.view_section_header, parent, false)
-            TextViewHolder(view)
-        } else if(index <= savedSentences.size) { //sentence
-            val view = inflater.inflate(R.layout.view_sentence_summary, parent, false)
-            SentenceViewHolder(view)
-        } else { //word
-            val view = inflater.inflate(R.layout.view_saved_word_summary, parent, false)
-            WordViewHolder(view)
+    override fun getItemViewType(index: Int) = wrapperList[index].layoutId
+    override fun onCreateViewHolder(parent: ViewGroup, @LayoutRes layoutID: Int): RecyclerView.ViewHolder {
+        val view = inflater.inflate(layoutID, parent, false)
+        return when(layoutID){
+            R.layout.view_section_header -> TextViewHolder(view) //section title
+            R.layout.view_sentence_summary -> SentenceViewHolder(view) //sentence
+            else -> WordViewHolder(view) //word
         }
     }
-    override fun getItemCount() = 2 + savedSentences.size + savedWords.size
+    override fun getItemCount() = wrapperList.size
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, index: Int) {
-        if(holder is TextViewHolder) {
-            if(index == 0) { //sentence section title
-                holder.bind(R.string.saved_sentences)
+        when (holder) {
+            is TextViewHolder -> {
+                val message = wrapperList[index].data as String
+                holder.bind(message)
             }
-            else { //word section title
-                holder.bind(R.string.saved_words)
+            is SentenceViewHolder -> {
+                val sentence = wrapperList[index].data as SentenceTranslation
+                holder.bind(sentence, index)
             }
-        }
-        else if(holder is SentenceViewHolder) {
-            if(index - 1 in 0 until savedSentences.size)
-                holder.bind(savedSentences[index - 1])
-        }
-        else if(holder is WordViewHolder) {
-            if(index - (2 + savedSentences.size) in 0 until savedWords.size)
-                holder.bind(savedWords[index - (2 + savedSentences.size)])
+            is WordViewHolder -> {
+                val word = wrapperList[index].data as WordTranslation
+                holder.bind(word, index)
+            }
+            else -> println("THIS SHOULDN'T HAPPEN")
         }
     }
 
     //ViewHolder child classes
 
     internal inner class TextViewHolder(itemView: View): RecyclerView.ViewHolder(itemView) {
-        internal fun bind(@StringRes stringID: Int) {
-            itemView.textView.text = context.getString(stringID)
+        internal fun bind(message: String) {
+            itemView.textView.text = message
         }
     }
 
     internal inner class SentenceViewHolder(itemView: View): RecyclerView.ViewHolder(itemView), View.OnClickListener {
         init { itemView.setOnClickListener(this) }
         private lateinit var sentence: SentenceTranslation
-        internal fun bind(sentenceIn: SentenceTranslation) {
+        private var index = -1
+        internal fun bind(sentenceIn: SentenceTranslation, indexIn: Int) {
             sentence = sentenceIn
+            index = indexIn
             itemView.originalSentence.text = sentenceIn.printOriginal()
             itemView.translatedSentence.text = sentenceIn.printSimple()
+            itemView.deleteButton.setOnClickListener {
+                presenter.deleteSentence(sentence.id)
+            }
         }
         override fun onClick(v: View) {
             v.context.startActivity<SentenceActivity>(
@@ -98,17 +93,24 @@ class SaveRecyclerAdapter(private val context: Context): RecyclerView.Adapter<Re
     internal inner class WordViewHolder(itemView: View): RecyclerView.ViewHolder(itemView), View.OnClickListener {
         init { itemView.setOnClickListener(this) }
         private lateinit var word: WordTranslation
-        internal fun bind(wordIn: WordTranslation) {
+        private var index = -1
+        internal fun bind(wordIn: WordTranslation, indexIn: Int) {
             word = wordIn
+            index = indexIn
             itemView.headerText.text = context.getString(R.string.generic_summary_header, word.sourceLanguage, word.displaySource)
             var summary = word.prettyTranslationSummary()
             if(summary.isEmpty()) {
                 summary = context.getString(R.string.no_translation)
             }
             itemView.summaryText.text = itemView.context.getString(R.string.generic_summary_header, word.targetLanguage, summary)
+            itemView.deleteButton.setOnClickListener {
+                presenter.deleteWord(word.id)
+            }
         }
         override fun onClick(v: View) {
             v.context.startActivity<SingleWordActivity>(SingleWordActivity.KEY_WORD_ID to word.id)
         }
     }
+
+    class AdapterWrapper(@LayoutRes val layoutId: Int, val data: Any)
 }
