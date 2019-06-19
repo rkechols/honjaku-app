@@ -13,7 +13,6 @@ import ss.virovitica.honjaku.activity.save.view.SaveActivity
 import ss.virovitica.honjaku.activity.word.presenter.IWordPresenter
 import ss.virovitica.honjaku.adapter.WordPagerAdapter
 import ss.virovitica.honjaku.model.SentenceTranslation
-import ss.virovitica.honjaku.model.WordTranslation
 import ss.virovitica.honjaku.utility.ToolbarManager
 import javax.inject.Inject
 
@@ -69,7 +68,7 @@ class WordActivity: AppCompatActivity(), IWordView, ToolbarManager {
 
     override fun setWords(sentence: SentenceTranslation) {
         adapter.words = sentence.toWordArray()
-        toolbarTitle = sentence.sourceLanguage //TODO
+        toolbarTitle = sentence.sourceLanguage
         if (isNew) { //if the article was newly created from a click in the MainActivity, select the article clicked
             wordPager.currentItem = startPageIndex
             isNew = false

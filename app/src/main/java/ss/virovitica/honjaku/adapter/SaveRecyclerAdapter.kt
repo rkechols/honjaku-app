@@ -3,6 +3,7 @@ package ss.virovitica.honjaku.adapter
 import android.content.Context
 import android.support.annotation.LayoutRes
 import android.support.v7.widget.RecyclerView
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -59,7 +60,7 @@ class SaveRecyclerAdapter(private val context: Context, private val presenter: I
                 val word = wrapperList[index].data as WordTranslation
                 holder.bind(word, index)
             }
-            else -> println("THIS SHOULDN'T HAPPEN")
+            else -> Log.e("SaveRecyclerAdapter", "Unknown ViewHolder type")
         }
     }
 
