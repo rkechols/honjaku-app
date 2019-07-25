@@ -1,8 +1,8 @@
 <component name="libraryTable">
   <library name="Gradle: com.android.support:viewpager:28.0.0@aar">
     <CLASSES>
-      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/a743b1ef2e7303997715b2799680909a/jars/classes.jar!/" />
-      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/a743b1ef2e7303997715b2799680909a/res" />
+      <root url="file://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/bc13d983737b5fe3fdbb8ba49a6fa734/res" />
+      <root url="jar://$USER_HOME$/.gradle/caches/transforms-2/files-2.1/bc13d983737b5fe3fdbb8ba49a6fa734/jars/classes.jar!/" />
     </CLASSES>
     <JAVADOC />
     <SOURCES />
